@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phlppkln.github.io/sitemap.xml
