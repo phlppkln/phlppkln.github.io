@@ -56,8 +56,8 @@ const icons: Record<string, string> = {
 
 .contact a:hover {
 	color: var(--accent);
-	background: var(--surface-sunken);
-	transform: translateY(-2px);
+	background: var(--accent-soft);
+	transform: translateY(-1px);
 }
 
 .contact a:active {

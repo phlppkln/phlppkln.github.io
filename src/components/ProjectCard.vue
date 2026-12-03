@@ -47,7 +47,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 				<span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
 			</span>
 
-			<span class="hint">{{ expanded ? "Show less" : "Show more" }}</span>
+			<span class="hint">{{ expanded ? "Show less" : "Show details" }}</span>
 		</button>
 
 		<!--
@@ -148,6 +148,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	background: var(--surface);
 	border: 1px solid var(--line);
 	border-radius: var(--radius-lg);
+	box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.03);
 	transition:
 		border-color var(--base) var(--ease),
 		box-shadow var(--base) var(--ease),
@@ -156,31 +157,27 @@ function imagesAfter(section?: ProjectImage["after"]) {
 
 .card:hover {
 	border-color: var(--line-strong);
-	box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.04), 0 6px 18px rgb(var(--shadow-rgb) / 0.045);
-	transform: translateY(-1px);
+	box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 0.045), 0 10px 24px rgb(var(--shadow-rgb) / 0.05);
+	transform: translateY(-2px);
 }
 
 .card--open {
 	border-color: var(--line-strong);
+	box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 0.045);
 }
 
 /*
- * An accent rule runs down the edge of an open card — a quiet anchor that
- * marks which one you are reading without adding another box or label.
+ * A soft accent bar runs inside the left edge of an open card to anchor
+ * whichever case study is currently expanded.
  */
 .card::before {
 	content: "";
 	position: absolute;
-	/*
-	 * Inset clear of the rounded corners rather than clipping the card with
-	 * overflow:hidden — that would also clip the button's focus outline in
-	 * browsers without :has() support, where it is the only focus indicator.
-	 */
-	top: 0.45rem;
-	bottom: 0.45rem;
+	top: 0.75rem;
+	bottom: 0.75rem;
 	left: 0;
-	width: 2px;
-	border-radius: 0 2px 2px 0;
+	width: 3px;
+	border-radius: 0 3px 3px 0;
 	background: var(--accent);
 	transform: scaleY(0);
 	transform-origin: top center;
@@ -227,13 +224,12 @@ function imagesAfter(section?: ProjectImage["after"]) {
 .meta {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: 0.45rem;
 	width: 100%;
 	font-family: var(--font-heading);
-	font-size: 0.7rem;
+	font-size: 0.8125rem;
 	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: 0.11em;
+	letter-spacing: 0.005em;
 	color: var(--faint);
 }
 
@@ -246,9 +242,9 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	width: 0.5rem;
 	height: 0.5rem;
 	margin-left: auto;
-	margin-top: -0.2rem;
-	border-right: 1px solid var(--muted);
-	border-bottom: 1px solid var(--muted);
+	margin-top: -0.15rem;
+	border-right: 1.5px solid var(--muted);
+	border-bottom: 1.5px solid var(--muted);
 	transform: rotate(45deg);
 	transition:
 		transform var(--base) var(--ease),
@@ -265,10 +261,10 @@ function imagesAfter(section?: ProjectImage["after"]) {
 
 .title {
 	font-family: var(--font-heading);
-	font-size: 1.2rem;
-	font-weight: 500;
+	font-size: 1.22rem;
+	font-weight: 600;
 	line-height: 1.3;
-	letter-spacing: -0.012em;
+	letter-spacing: -0.018em;
 	color: var(--text);
 	transition: color var(--fast) var(--ease);
 }
@@ -292,34 +288,33 @@ function imagesAfter(section?: ProjectImage["after"]) {
 .tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.3rem;
-	margin-top: 0.35rem;
+	gap: 0.38rem;
+	margin-top: 0.4rem;
 }
 
 .tag {
-	padding: 0.15rem 0.5rem;
-	border-radius: var(--radius);
+	padding: 0.2rem 0.65rem;
+	border-radius: var(--radius-pill);
 	background: var(--surface-sunken);
-	font-size: 0.72rem;
-	letter-spacing: 0.01em;
-	line-height: 1.6;
+	font-size: 0.76rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.5;
 	color: var(--muted);
 }
 
 .hint {
-	margin-top: 0.35rem;
+	margin-top: 0.4rem;
 	font-family: var(--font-heading);
-	font-size: 0.7rem;
-	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: 0.11em;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: -0.005em;
 	color: var(--accent);
-	transition: opacity var(--fast) var(--ease);
-	opacity: 0.75;
+	transition: color var(--fast) var(--ease);
 }
 
 .card:hover .hint {
-	opacity: 1;
+	color: var(--accent-hover);
 }
 
 /* ── Disclosure ────────────────────────────────────────────────── */
@@ -371,14 +366,13 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	margin-bottom: 1.35rem;
 }
 
-/* Label caps, but inked and spaced enough to read as a heading */
+/* Calm sentence-case subheadings inside expanded cards */
 h4 {
-	font-size: 0.8rem;
-	font-weight: 500;
-	text-transform: uppercase;
-	letter-spacing: 0.1em;
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
 	color: var(--text);
-	margin-bottom: 0.5rem;
+	margin-bottom: 0.45rem;
 }
 
 h4 + p,

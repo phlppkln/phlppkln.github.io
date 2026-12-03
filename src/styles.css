@@ -1,37 +1,39 @@
 /*
- * Design tokens — Scandinavian / Japandi.
+ * Design tokens: Warm Nordic Daylight / Twilight.
  *
- * Warm paper ground, ink-brown text, hairline rules, and a single muted
- * sage accent. Colour is used sparingly: the palette is four neutrals plus
- * one accent, so hierarchy comes from weight, scale and space instead.
+ * Clean alabaster ground, crisp white card surfaces, deep slate ink, and a
+ * clear oceanic teal accent paired with a single warm coral note on the
+ * hero mark. Minimal and airy, but approachable rather than austere.
  */
 :root {
-	/* Ground */
-	--paper: #f5f3ee;
-	--surface: #fbfaf6;
-	--surface-sunken: #f0ede5;
+	/* Ground & surfaces */
+	--paper: #fafaf8;
+	--surface: #ffffff;
+	--surface-sunken: #eff2f5;
 
-	/* Ink */
-	--text: #22201c;
-	--muted: #6b655b;
-	--faint: #736c5e;
+	/* Ink (all pairs verified >= 5.4:1 WCAG AA on paper & surface) */
+	--text: #18222c;
+	--muted: #4a5868;
+	--faint: #5a6878;
 
 	/* Structure */
-	--line: #e2ddd2;
-	--line-strong: #cec7b8;
+	--line: #e5e9ee;
+	--line-strong: #cfd6df;
 
-	/* The one accent — a desaturated pine, kin to the portfolio teal */
-	--accent: #3f5c55;
-	--accent-hover: #2d443e;
-	/* Warm clay, reserved for the hero mark and nothing else */
-	--clay: #b0754f;
+	/* Primary accent: clear oceanic teal */
+	--accent: #0c726c;
+	--accent-hover: #085752;
+	--accent-soft: rgb(12 114 108 / 0.08);
+	/* Warm coral, reserved for the hero mark disc & cyclist */
+	--clay: #c95438;
 	/* Shadow tint, as bare RGB channels so callers set their own alpha */
-	--shadow-rgb: 34 32 28;
+	--shadow-rgb: 24 34 44;
 
 	color-scheme: light;
 
-	--radius: 0.25rem;
-	--radius-lg: 0.5rem;
+	--radius: 0.45rem;
+	--radius-lg: 0.85rem;
+	--radius-pill: 999px;
 
 	--page-width: 48rem;
 	--page-padding: 1.75rem;
@@ -40,17 +42,17 @@
 	 * Height of the collapsed hero ridge: it keeps the SVG's width and its
 	 * scrolled viewBox is 640 x 59, so the band is 9.2% of the content
 	 * width. Set here because `scroll-padding-top` has to account for it,
-	 * and overridden per-breakpoint nowhere — the ratio is fixed.
+	 * and overridden per-breakpoint nowhere.
 	 */
 	--ridge-h: calc((min(48rem, 100vw) - 2 * 1.75rem) * 0.092);
 	/* The sector-label row that opens under the ridge once it is pinned. */
 	--ridge-nav-h: 1.9rem;
 	--topbar-h: 3.5rem;
 
-	--font-heading: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-	--font-body: "Lato", system-ui, -apple-system, sans-serif;
+	--font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+	--font-body: "Inter", system-ui, -apple-system, sans-serif;
 
-	/* Motion — one curve and three durations, used everywhere */
+	/* Motion: one curve and three durations, used everywhere */
 	--ease: cubic-bezier(0.22, 0.61, 0.24, 1);
 	--fast: 160ms;
 	--base: 260ms;
@@ -58,25 +60,25 @@
 }
 
 /*
- * Dark theme — the same Japandi palette after dusk: warm charcoal ground,
- * bone-white ink, and the pine and clay lifted so they still carry against
- * the dark. Follows the OS unless the reader has picked a side with the
- * topbar toggle for this visit (`data-theme` on <html>, see useTheme.ts). Screen-only, so
- * print always comes out on the light palette.
+ * Dark theme: calm twilight slate ground, soft off-white ink, and lifted
+ * seafoam-teal and warm coral accents (all text pairs >= 6.3:1 WCAG AA).
+ * Follows the OS unless overridden with the topbar toggle (`data-theme` on
+ * <html>, see useTheme.ts). Screen-only, so print always uses light ink.
  */
 @media screen {
 	:root[data-theme="dark"] {
-		--paper: #22201d;
-		--surface: #292724;
-		--surface-sunken: #1c1a18;
-		--text: #d6d1c6;
-		--muted: #9c9486;
-		--faint: #918a7c;
-		--line: #36332e;
-		--line-strong: #48433b;
-		--accent: #82a69b;
-		--accent-hover: #a6c6bc;
-		--clay: #b98059;
+		--paper: #11161d;
+		--surface: #171e27;
+		--surface-sunken: #202935;
+		--text: #edf2f7;
+		--muted: #9fb0c2;
+		--faint: #8fa1b5;
+		--line: #273240;
+		--line-strong: #364456;
+		--accent: #4ec4b8;
+		--accent-hover: #7ad6cc;
+		--accent-soft: rgb(78 196 184 / 0.12);
+		--clay: #e8846b;
 		--shadow-rgb: 0 0 0;
 		color-scheme: dark;
 	}
@@ -84,17 +86,18 @@
 
 @media screen and (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-		--paper: #22201d;
-		--surface: #292724;
-		--surface-sunken: #1c1a18;
-		--text: #d6d1c6;
-		--muted: #9c9486;
-		--faint: #918a7c;
-		--line: #36332e;
-		--line-strong: #48433b;
-		--accent: #82a69b;
-		--accent-hover: #a6c6bc;
-		--clay: #b98059;
+		--paper: #11161d;
+		--surface: #171e27;
+		--surface-sunken: #202935;
+		--text: #edf2f7;
+		--muted: #9fb0c2;
+		--faint: #8fa1b5;
+		--line: #273240;
+		--line-strong: #364456;
+		--accent: #4ec4b8;
+		--accent-hover: #7ad6cc;
+		--accent-soft: rgb(78 196 184 / 0.12);
+		--clay: #e8846b;
 		--shadow-rgb: 0 0 0;
 		color-scheme: dark;
 	}
@@ -113,12 +116,6 @@ html {
 	scroll-padding-top: calc(
 		var(--topbar-h) + var(--ridge-h) + var(--ridge-nav-h) + 1.5rem
 	);
-	/*
-	 * The pinned ridge's ground is 100vw wide, which on a classic scrollbar
-	 * overshoots the viewport by the bar's width. `clip` (not `hidden`)
-	 * cuts that off without turning the root into a scroll container,
-	 * which would break the sticky header.
-	 */
 	overflow-x: clip;
 	-webkit-text-size-adjust: 100%;
 }
@@ -130,7 +127,7 @@ body {
 	font-size: 1rem;
 	font-weight: 400;
 	line-height: 1.75;
-	letter-spacing: 0.005em;
+	letter-spacing: -0.004em;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -140,9 +137,9 @@ h2,
 h3,
 h4 {
 	font-family: var(--font-heading);
-	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: -0.012em;
+	font-weight: 600;
+	line-height: 1.28;
+	letter-spacing: -0.02em;
 }
 
 a {
@@ -164,7 +161,7 @@ ol {
 /* ── Layout rhythm ─────────────────────────────────────────────── */
 
 .section {
-	padding: 4rem 0;
+	padding: 3.75rem 0;
 	border-bottom: 1px solid var(--line);
 }
 
@@ -172,31 +169,22 @@ ol {
 	border-bottom: 0;
 }
 
-/*
- * Section headings carry real weight: display scale, full ink, and clear
- * air beneath them, so a heading is never mistaken for a line of body
- * copy. The mark sizes itself in `em`, so it grows with the type.
- */
 .section h2 {
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
-	font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.2rem);
-	font-weight: 500;
-	line-height: 1.15;
+	font-size: clamp(1.55rem, 1.25rem + 1.2vw, 1.95rem);
+	font-weight: 600;
+	line-height: 1.2;
 	letter-spacing: -0.022em;
 	color: var(--text);
-	margin-bottom: 2.25rem;
+	margin-bottom: 2rem;
 }
 
-/*
- * Sub-headings inside a section — skill groups, card details — sit one
- * clear step below the section heading and one clear step above body copy.
- */
 .section h3 {
-	font-size: 1.15rem;
-	font-weight: 500;
-	letter-spacing: -0.014em;
+	font-size: 1.075rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
 	color: var(--text);
 }
 
@@ -217,8 +205,6 @@ ol {
  * Scroll reveal. Elements start slightly low and transparent; the
  * `v-reveal` directive flips the attribute to `in` when they enter the
  * viewport. `--reveal-delay` staggers siblings.
- *
- * Deliberately an attribute rather than a class — see reveal.ts.
  */
 [data-reveal] {
 	opacity: 0;
@@ -239,16 +225,11 @@ ol {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
-	border-radius: 2px;
+	border-radius: 4px;
 }
 
 /* ── Theme switch ──────────────────────────────────────────────── */
 
-/*
- * The theme toggle reveals the new theme as a circle grown from the
- * button (see useTheme.ts), so the browser's default cross-fade between
- * the two snapshots is switched off: the old page holds still underneath.
- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation: none;
@@ -257,10 +238,6 @@ ol {
 
 /* ── Motion preferences ────────────────────────────────────────── */
 
-/*
- * Everything above is decorative easing, so honouring this preference
- * costs nothing: transitions collapse, reveals start visible.
- */
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
@@ -296,7 +273,6 @@ ol {
 		line-height: 1.5;
 	}
 
-	/* Reveals must never hide content on paper */
 	[data-reveal] {
 		opacity: 1 !important;
 		transform: none !important;

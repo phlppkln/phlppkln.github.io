@@ -219,18 +219,17 @@ const year = new Date().getFullYear();
 .brand {
 	margin-right: auto;
 	font-family: var(--font-heading);
-	font-size: 0.9rem;
-	font-weight: 500;
-	letter-spacing: 0.01em;
+	font-size: 0.925rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
 	color: var(--text);
 	text-decoration: none;
 	white-space: nowrap;
-	transition: opacity var(--fast) var(--ease);
+	transition: color var(--fast) var(--ease);
 }
 
 .brand:hover {
-	color: var(--text);
-	opacity: 0.6;
+	color: var(--accent);
 }
 
 nav {
@@ -302,20 +301,23 @@ nav a.is-active {
 .theme-toggle {
 	display: grid;
 	place-items: center;
-	width: 2rem;
-	height: 2rem;
+	width: 2.15rem;
+	height: 2.15rem;
 	margin: -0.25rem -0.4rem -0.25rem 0;
 	padding: 0;
 	background: none;
 	border: 0;
-	border-radius: var(--radius);
+	border-radius: 50%;
 	color: var(--muted);
 	cursor: pointer;
-	transition: color var(--fast) var(--ease);
+	transition:
+		color var(--fast) var(--ease),
+		background-color var(--fast) var(--ease);
 }
 
 .theme-toggle:hover {
-	color: var(--text);
+	color: var(--accent);
+	background: var(--accent-soft);
 }
 
 .theme-icon {

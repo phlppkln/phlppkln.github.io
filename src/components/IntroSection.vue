@@ -122,35 +122,26 @@ import ContactLinks from "./ContactLinks.vue";
 }
 
 /*
- * Focus areas read as one quiet line divided by hairlines rather than as
- * chips — fewer boxes, more air.
+ * Soft focus pills keep the intro scannable and welcoming without heavy
+ * borders or loud color.
  */
 .focus {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.35rem 1.1rem;
+	gap: 0.45rem;
 	list-style: none;
 	padding-left: 0;
-	font-size: 0.875rem;
-	line-height: 1.5;
+	font-size: 0.825rem;
+	font-weight: 500;
+	line-height: 1.4;
 	color: var(--muted);
 }
 
 .focus li {
-	position: relative;
-}
-
-.focus li + li {
-	padding-left: 1.1rem;
-}
-
-.focus li + li::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 0.25em;
-	bottom: 0.25em;
-	border-left: 1px solid var(--line-strong);
+	padding: 0.28rem 0.72rem;
+	background: var(--surface-sunken);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-pill);
 }
 
 .prose {

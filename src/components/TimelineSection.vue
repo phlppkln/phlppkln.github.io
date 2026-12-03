@@ -105,58 +105,52 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
 <style scoped>
 /*
- * A tab strip on a single hairline. The selected tab is inked and carries
- * a 2px accent rule that sits on top of the strip's line — same underline
- * language as the site nav, but here it marks a register, not a place.
+ * Minimal segmented pill tabs: soft sunken track with a lifted active pill,
+ * keeping switching tactile and approachable without extra chrome.
  */
 .tabs {
-	display: flex;
-	gap: 1.75rem;
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	padding: 0.25rem;
 	margin-bottom: 1.5rem;
-	border-bottom: 1px solid var(--line);
+	background: var(--surface-sunken);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-pill);
 }
 
 .tab {
 	position: relative;
-	padding: 0.5rem 0 0.7rem;
-	margin-bottom: -1px;
+	padding: 0.4rem 0.95rem;
 	border: 0;
-	background: none;
+	border-radius: var(--radius-pill);
+	background: transparent;
 	font-family: var(--font-heading);
 	font-size: 0.85rem;
 	font-weight: 500;
-	letter-spacing: 0.01em;
+	letter-spacing: -0.005em;
 	color: var(--muted);
 	cursor: pointer;
-	transition: color var(--fast) var(--ease);
+	transition:
+		color var(--fast) var(--ease),
+		background-color var(--fast) var(--ease),
+		box-shadow var(--fast) var(--ease);
 }
 
-.tab::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 2px;
-	background: var(--accent);
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform var(--base) var(--ease);
-}
-
-.tab:hover,
-.tab.is-active {
+.tab:hover {
 	color: var(--text);
 }
 
-.tab.is-active::after {
-	transform: scaleX(1);
+.tab.is-active {
+	background: var(--surface);
+	color: var(--text);
+	font-weight: 600;
+	box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.08);
 }
 
 .tab:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
-	border-radius: 2px;
 }
 
 .panel:focus-visible {
@@ -208,12 +202,15 @@ function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 .kind {
-	margin-left: 0.6rem;
+	display: inline-block;
+	margin-left: 0.5rem;
+	padding: 0.1rem 0.55rem;
+	border-radius: var(--radius-pill);
+	background: var(--surface-sunken);
 	font-family: var(--font-heading);
-	font-size: 0.65rem;
-	text-transform: uppercase;
-	letter-spacing: 0.11em;
-	color: var(--faint);
+	font-size: 0.72rem;
+	font-weight: 500;
+	color: var(--muted);
 	white-space: nowrap;
 }
 
@@ -224,10 +221,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 @media (max-width: 40rem) {
-	.tabs {
-		gap: 1.25rem;
-	}
-
 	.timeline li {
 		grid-template-columns: 1fr;
 		gap: 0.2rem;
