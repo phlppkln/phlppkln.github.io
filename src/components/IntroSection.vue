@@ -13,7 +13,9 @@ import ContactLinks from "./ContactLinks.vue";
 				</p>
 			</div>
 
-			<ul class="focus" v-reveal="80">
+			<p v-if="profile.pitch" class="pitch" v-reveal="40">{{ profile.pitch }}</p>
+
+			<ul class="focus" v-reveal="100">
 				<li v-for="item in profile.focus" :key="item">{{ item }}</li>
 			</ul>
 
@@ -81,6 +83,13 @@ import ContactLinks from "./ContactLinks.vue";
 	font-weight: 400;
 	letter-spacing: 0.005em;
 	color: var(--muted);
+}
+
+.pitch {
+	max-width: 58ch;
+	font-size: 1.02rem;
+	line-height: 1.65;
+	color: var(--text);
 }
 
 .print-contact {
