@@ -10,9 +10,9 @@ export const profile = {
 		"Design Systems",
 	],
 	about: [
-		"I design and build production React, Vue, and TypeScript interfaces for data-intensive products — bridging interaction design, information visualization, and frontend engineering. Currently I work as a Frontend Engineer on a cybersecurity SaaS platform at condignum in Vienna, building customizable D3 visualizations and shared UI patterns. Before that, I took an interactive Online Self Assessment at TU Wien from initial proof of concept to a mandatory stage of the informatics admission process.",
-		"I hold an MSc in Media and Human-Centered Computing (with distinction) from TU Wien, where my thesis on collaborative visual analytics on an infinite canvas won the Different Brilliant award at IConCMT 2023.",
-		"Besides technology, I enjoy grabbing my camera and exploring the less-traveled paths on my bike, or tinkering on my bike fleet. I also hold diplomas in agriculture and viticulture, from working as a farmer alongside my education.",
+		"I am a design engineer with an HCI background, focused on building interactive systems that help people make informed decisions through data and clear feedback. I develop production interfaces in React, Vue, and TypeScript across interaction design, information visualization, and frontend engineering. Currently, I work as a Frontend Engineer on a cybersecurity SaaS platform at condignum in Vienna. Before that, I took an interactive Online Self Assessment at TU Wien from an initial proof of concept to a mandatory part of the informatics admission process.",
+		"I completed my Master's in Media and Human-Centered Computing with distinction at TU Wien, where my thesis on collaborative visual analytics on an infinite canvas received the Different Brilliant award at IConCMT 2023.",
+		"Outside of technology, I enjoy taking my camera on bike trips along less-traveled routes and working on my bikes. Alongside my university studies, I worked in agriculture and earned diplomas in agriculture and viticulture.",
 	],
 	contact: [
 		{

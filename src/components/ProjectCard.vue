@@ -29,7 +29,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 			type="button"
 			:aria-expanded="expanded"
 			:aria-controls="`details-${project.id}`"
-			:aria-label="`${project.title} — ${expanded ? 'show less' : 'show more'}`"
+			:aria-label="`${project.title}: ${expanded ? 'show less' : 'show more'}`"
 			@click="$emit('toggle')"
 		>
 			<span class="meta">
@@ -60,7 +60,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 			class="disclosure"
 			:class="{ 'is-open': expanded }"
 			role="region"
-			:aria-label="`${project.title} — details`"
+			:aria-label="`${project.title} details`"
 		>
 			<div class="disclosure-clip">
 				<div class="card-body">
