@@ -34,7 +34,7 @@ export const timeline: TimelineEntry[] = [
 	{
 		date: "since 2024",
 		category: "career",
-		text: "Frontend Developer",
+		text: "Frontend Engineer",
 		subtitle: "condignum GmbH",
 	},
 	{

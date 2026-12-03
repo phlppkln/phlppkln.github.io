@@ -54,44 +54,94 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
-		id: "osa",
-		title: "Online Self Assessment (OSA)",
-		subtitle: "Study-choice support tool for prospective students",
-		org: "TU Wien",
-		period: "2020 – 2024",
+		id: "condignum",
+		title: "Security Management Platform",
+		subtitle:
+			"Frontend architecture, D3 heatmaps, and UI consolidation for a cybersecurity SaaS platform",
+		org: "condignum GmbH — Frontend Engineer",
+		period: "2024 – present",
 		summary:
-			"An interactive self-assessment that lets prospective students experience topics of an informatics study program before committing to it. I took it from the first proof of concept to a platform that became a mandatory part of TU Wien's informatics admission process, with 1,600+ participants in its first official release.",
+			"Production React and TypeScript frontend for a multi-view cybersecurity SaaS platform. I build customer-facing workflows and customizable D3 heatmaps, consolidate divergent UI patterns, migrated the build from Create React App to Vite, and introduced an agentic coding pipeline with Claude.",
 		tags: [
-			"e-learning",
-			"design thinking",
-			"Vue.js",
-			"user study",
-			"data visualization",
+			"React",
+			"TypeScript",
+			"D3.js",
+			"Vite",
+			"Design patterns",
+			"Agentic workflows",
 		],
 		details: {
 			context:
-				"Prospective students often choose study programs from brochures and open days, then drop out when reality doesn't match expectations. The TU Wien informatics department was in the process of introducing a more flexible solution. Early Moodle prototypes proved too rigid for a constructivist, exploration-based approach, so we built a custom platform with Vue.js and Strapi.",
+				"Rapid growth across many interconnected security views left a small team maintaining legacy code and divergent UI implementations of similar workflows. Feature requests arrive from product owners without exhaustive UI specs, requiring upfront interaction and state-propagation analysis so changes fit existing views cleanly.",
+			// TODO: Add 1–2 NDA-safe concrete security feature/view examples here when ready.
 			contribution: [
-				"Built the proof of concept and the production platform: Vue.js frontend, Strapi headless CMS as a REST API connected to a MariaDB database.",
-				"Followed the Design Thinking process (literature review, proof of concept, expert interviews, full prototype, user study, iterations) to guide the development.",
-				"Designed interactive experiment modules with a contextual feedback system and progressive hints, so participants keep moving without losing the explorative character of the task.",
-				"Set up a built-in design experiment contrasting two didactic approaches: learning by doing (Sortieren mit System, pictured below as feedback highlights a doubtful move) versus explanation before application with storytelling (Mit Sicherheit).",
-				"Conducted a user study with 28 computer science students and abstracted the feedback into a reusable framework for designing further modules.",
-				"Built the results view combining task telemetry (attempts, hint usage, etc.) as well as results from the FiT-I questionnaire, developed with an external psychology institute.",
+				"Ship customer-facing features in React and TypeScript across tightly coupled security views, tracing cross-view state and interaction side effects during design rather than in production.",
+				"Design and build customizable D3.js heatmaps and dashboard visualizations for exploring security data.",
+				"Audit divergent UI implementations across the platform, refactoring duplicated workflows into shared design patterns and removing dead legacy code.",
+				"Migrated the frontend toolchain from Create React App to Vite and modernized legacy JavaScript, test, and CI/Docker workflows.",
+				"Introduced an agentic prototyping and coding pipeline using Claude to accelerate UI iteration and delivery.",
 			],
 			outcome:
-				"Introduced in 2024 as a mandatory part of the Informatics Bachelor admission process at TU Wien, with 1,600+ participants in the first official release. The study showed that effective modules need both: clear explanatory framing and meaningful interactive self-exploration — pure exploration leaves participants without orientation.",
-			researchStack: [
-				"Design Thinking",
-				"Literature review",
-				"Expert interviews",
-				"User study (n=28) with controlled study design (two didactic modes)",
-				"Wireframing and prototyping (Figma, Vue.js)",
-				"Requirement analysis",
-				"Tech Stack comparison"
+				"Replaced Create React App with Vite, reduced codebase bloat through dead-code removal and unified UI patterns, shipped customizable D3 heatmap views, and established a Claude-based agentic development workflow across the team.",
+			techStack: [
+				"React",
+				"TypeScript",
+				"JavaScript",
+				"D3.js",
+				"Vite",
+				"Vitest",
+				"REST API",
+				"Docker",
+				"GitHub Actions",
+				"Claude",
 			],
-			designStack: ["Figma", "Contextual feedback design", "Progressive hints", "Information Visualization"],
-			techStack: ["Vue.js", "Strapi", "JavaScript", "D3.js", "Chart.js"],
+			links: [],
+			note: "The platform is a commercial product — screenshots, customer details and internal metrics are not public.",
+		},
+	},
+	{
+		id: "osa",
+		title: "Online Self Assessment (OSA)",
+		subtitle:
+			"Interactive admission platform taken from PoC to 1,600+ prospective students",
+		org: "TU Wien",
+		period: "2020 – 2024",
+		summary:
+			"Custom web platform where prospective informatics students work through interactive CS tasks before enrolling. I built it from initial proof of concept to the mandatory first stage of TU Wien's Bachelor admission process, serving 1,600+ applicants in its first official cycle.",
+		tags: [
+			"Vue.js",
+			"D3.js",
+			"Interactive systems",
+			"User research",
+			"Strapi",
+		],
+		details: {
+			context:
+				"Prospective students often choose degree programs from static brochures and drop out when coursework diverges from expectations. Early Moodle prototypes were too rigid for custom stateful tasks and progressive feedback, so we built a dedicated web platform with Vue.js, Strapi, and MariaDB.",
+			contribution: [
+				"Architected and built both the PoC and production platform: Vue.js frontend backed by a Strapi REST API and MariaDB, shipping five interactive CS modules (variables, sorting, graphs, databases/SQL, encryption).",
+				"Engineered a fail-safe contextual feedback and progressive-hint system that nudges stuck applicants forward — and reveals a valid path after repeated errors — so unsupervised users never stall.",
+				"Ran an embedded A/B interaction study (n=28) comparing exploration-first task flow (Sortieren mit System, pictured below) against guided narrative framing (Mit Sicherheit).",
+				"Translated study findings — pure exploration caused disorientation in early tasks — into a standardized 6-step module architecture (framing, interactive tutorial, task 1, concept bridge, task 2, wrap-up) used to ship three additional modules.",
+				"Built the personalized results dashboard combining behavioral telemetry (attempt counts, hint usage) with validated FiT-I self-assessment scores developed with an external psychology institute.",
+			],
+			outcome:
+				"Adopted in 2024 as the mandatory Stage 1 gate of TU Wien's annual Informatics Bachelor admission process (670 study places per year), serving 1,600+ applicants in the 2024 cycle (1,352 advancing to the on-site ranking test) and remaining in active use for subsequent cohorts.",
+			reflection:
+				"Our n=28 study recruited enrolled CS students rather than true high-school applicants, which masked baseline terminology gaps until later iterations; running early usability rounds directly with prospective applicants would have surfaced onboarding friction sooner.",
+			researchStack: [
+				"Controlled A/B interaction study (n=28)",
+				"Embedded in-product questionnaires",
+				"Expert interviews",
+				"Thematic qualitative synthesis",
+			],
+			designStack: [
+				"Figma",
+				"Contextual feedback & progressive-hint design",
+				"Standardized 6-step module framework",
+				"Information visualization",
+			],
+			techStack: ["Vue.js", "Strapi", "JavaScript", "D3.js", "Chart.js", "MariaDB"],
 			images: [
 				{
 					src: "img/projects/osa/sortieren_mit_system.png",
@@ -111,82 +161,53 @@ export const projects: Project[] = [
 		},
 	},
 	{
-		id: "condignum",
-		title: "Security Management Platform",
-		subtitle:
-			"Frontend for a cybersecurity SaaS platform — development, modernization, design consistency",
-		org: "condignum GmbH — Frontend developer",
-		period: "2024 – present",
-		summary:
-			"React frontend for a cybersecurity SaaS platform that helps organizations manage security data. I build customer-facing features, modernize legacy code and libraries, keep design patterns consistent. Recently integrating and using AI in our prototyping and development workflow has become a key focus.",
-		tags: [
-			"React",
-			"design patterns",
-			"legacy code modernization",
-			"UI/UX",
-			"DevOps",
-			"AI integration",
-		],
-		details: {
-			context:
-				"The platform has grown rapidly over the years. It consists of many interconnected views, built by a small team. Feature requests reach the development team from the product owners, which leaves the question of how they fit the rest of the platform — visually, structurally, and in terms of how they interact with existing components.",
-			contribution: [
-				"Develop customer-facing features as a React developer in the DevOps team.",
-				"Analyze and use information visualization libraries (i.e., D3.js) to support the presentation of security data in dashboards.",
-				"Work on complex, interconnected features: trace how a change propagates through other views, so side effects surface in the design rather than in production.",
-				"Modernize the platform by updating libraries and reworking legacy code, and improve the DevOps workflow.",
-				"Integrate AI into the prototyping and development workflow.",
-				"Watch over design consistency across the platform and integrate new design patterns where similar UI/UX problems were being solved multiple times.",
-				"Analyze the existing platform for UI/UX and developer-experience improvements and turn the findings into concrete changes.",
-			],
-			outcome: "Modernization of the platform tech stack, integration of AI in the development workflow, and improved deployment workflows.",
-			techStack: ["React", "JavaScript", "TypeScript", "D3.js", "REST API", "GitHub Actions", "Docker", "Vite", "Vitest"],
-			links: [],
-			note: "The platform is a commercial product — screenshots, customer details and metrics are not public.",
-		},
-	},
-	{
 		id: "reimagining-design",
 		title: "Reimagining Design",
 		subtitle:
-			"Infinite canvas interfaces for collaborative interactive articles",
+			"Bidirectional visual analytics and semantic clustering on an infinite canvas",
 		org: "TU Wien — Master's thesis",
 		period: "2021 – 2023",
 		summary:
-			"A Miro application and user study exploring how the infinite canvas can host collaborative, data-driven interactive articles resulting in a prototype that uses GloVe word embeddings to cluster participants' contributions by semantic similarity. This project was my Master's thesis and was awarded the Different Brilliant award at the IConCMT 2023 conference.",
+			"Miro application (React, TypeScript, D3.js) turning collaborative whiteboard items into live visual-analytics inputs — evolving after user testing from 2D spatial density heatmaps to GloVe-based semantic clustering. Awarded Different Brilliant at IConCMT 2023.",
 		tags: [
-			"HCI research",
-			"Information visualization",
 			"React",
+			"TypeScript",
 			"D3.js",
-			"Semantic similarity",
+			"Miro SDK",
+			"Spatial UI",
+			"Word embeddings",
 		],
 		details: {
 			context:
-				"Interactive articles (also referred to as explorable explanations) turn passive reading into interactive exploration, but their design vocabulary was built for flat, scrolling pages. The infinite canvas (e.g., Miro and Figma) provides an open, spatial environment that had barely been examined as a medium for interactive, data-driven content. These tools often also support collaborative ideation, which makes it possible to design truly engaging experiences for ideation. By using ideas based on Gamestorming we were able to adapt analog techniques for those canvases.",
+				"Interactive articles (explorable explanations) were built for linear scrolling pages, not multiplayer infinite canvases like Miro or Figma. The engineering and UX challenge was treating freeform board items as structured data without stripping away open spatial collaboration.",
 			contribution: [
-				"Followed a design study methodology (Sedlmair et al.): literature review, canvas exploration, prototype design, user study, refined concept.",
-				"Analyzed the Miro board as a visual analytics system: board items are data entities, their spatial relationships encode meaning, and panels provide bi-directional data flow to D3 visualizations.",
-				"Built Dig Deeper (Miro REST API, Miro Web SDK, React, D3.js): facilitators create input planes, respondents answer by placing sticky notes, and positions are aggregated into an interactive heatmap.",
-				"Ran a thinking-aloud study with semi-structured interviews, eight participants split across facilitator and respondent roles.",
-				"Designed a refined prototype around Gamestorming: participants annotate shared images, and GloVe word vectors cluster them by semantic similarity directly on the board.",
+				"Designed a zero-database visual-analytics architecture on Miro: frames define 2D input axes, board items act as live data entities, and embedded SDK modals/panels sync bidirectionally with D3 views.",
+				"Built Dig Deeper (React, Next.js, TypeScript, D3.js, Miro Web SDK & REST API): normalized raw sticky-note x/y coordinates onto [0,1] frame scales so boards of any size aggregate into a multi-granularity (2×2 overview vs. 7×7 detail) D3 density heatmap.",
+				"Evaluated multi-role workflows in a think-aloud study (n=8: 4 facilitators, 4 respondents), uncovering two key limits: unconstrained canvases caused facilitator setup friction and inconsistent encoding, and spatial heatmaps ignored what sticky notes actually said.",
+				"Designed a second prototype directly addressing those limits: structured synchronous phases where participants annotate shared images, using GloVe word embeddings to cluster items by semantic similarity and suggest centroid labels on the board.",
 			],
 			outcome:
-				"The thesis received the Different Brilliant award at IConCMT 2023. Key findings: shared and individual artifacts need fundamentally different spatial strategies; Gestalt principles give an open canvas structure and make the content universally readable; the infinite canvas provides a unique knowledge database with visual entities as data points.",
+				"Won the Different Brilliant award at IConCMT 2023. Established concrete spatial-UI patterns: shared vs. individual canvas artifacts require distinct interaction rules, and Gestalt grouping is essential to prevent navigation anxiety and inconsistent input on open canvases.",
+			reflection:
+				"Relying on frame-naming conventions to wire canvas regions to the app made facilitator setup brittle on an unconstrained board; today I would ship an in-canvas setup wizard with locked template frames before exposing freeform customization.",
 			researchStack: [
 				"Design study methodology (Sedlmair et al.)",
-				"Thinking-aloud study",
+				"Multi-role think-aloud study (n=8)",
 				"Semi-structured interviews",
-				"Semantic similarity analysis (GloVe word embeddings)",
+				"Semantic similarity (GloVe word embeddings)",
 			],
-			designStack: ["Gamestorming", "Canvas prototyping (Miro)", "Figma", "Information visualization design (D3.js)"],
+			designStack: [
+				"Spatial UI & Gestalt structuring",
+				"Canvas prototyping (Miro, Figma)",
+				"Multi-granularity D3 heatmap design",
+			],
 			techStack: [
-				"Miro Web SDK",
-				"Miro REST API",
 				"React",
 				"Next.js",
 				"TypeScript",
 				"D3.js",
+				"Miro Web SDK",
+				"Miro REST API",
 				"GloVe",
 			],
 			images: [
@@ -219,5 +240,5 @@ export const projects: Project[] = [
 				},
 			],
 		},
-	}
+	},
 ];
