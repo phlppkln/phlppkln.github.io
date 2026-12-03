@@ -155,6 +155,10 @@ export const projects: Project[] = [
 					label: "TU Wien admission procedure",
 					href: "https://www.tuwien.at/en/studies/studies/bachelor-programmes/computer-science-and-business-informatics/admission-procedure",
 				},
+				{
+					label: "TU Wien 2024/25 ranking test figures (1,352 registrations)",
+					href: "https://www.tuwien.at/tu-wien/aktuelles/news/news/abschluss-der-reihungstests-fuer-wintersemester-2024-25",
+				},
 			],
 			note: "The OSA itself is only available to prospective TU Wien students during the admission process and is not publicly accessible.",
 		},
