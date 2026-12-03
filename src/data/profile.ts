@@ -1,18 +1,18 @@
 export const profile = {
 	name: "Philipp Klein",
-	role: "Design Engineer",
+	role: "Frontend Engineer",
 	/** Shown next to the role under the name. */
-	location: "Vienna / Remote EU",
+	location: "Vienna, Austria",
 	focus: [
-		"React, Vue & TypeScript",
-		"Interaction Engineering",
-		"Data Visualization (D3)",
-		"Design Systems",
+		"Frontend Engineering",
+		"Human-Computer Interaction",
+		"Information Visualization",
+		"UI/UX Design",
 	],
 	about: [
-		"I am a design engineer with an HCI background, focused on building interactive systems that help people make informed decisions through data and clear feedback. I develop production interfaces in React, Vue, and TypeScript across interaction design, information visualization, and frontend engineering. Currently, I work as a Frontend Engineer on a cybersecurity SaaS platform at condignum in Vienna. Before that, I took an interactive Online Self Assessment at TU Wien from an initial proof of concept to a mandatory part of the informatics admission process.",
-		"I completed my Master's in Media and Human-Centered Computing with distinction at TU Wien, where my thesis on collaborative visual analytics on an infinite canvas received the Different Brilliant award at IConCMT 2023.",
-		"Outside of technology, I enjoy taking my camera on bike trips along less-traveled routes and working on my bikes. Alongside my university studies, I worked in agriculture and earned diplomas in agriculture and viticulture.",
+		"I am a Frontend Engineer with a background in Human-Computer Interaction, focused on building interactive systems that help people make informed decisions through data, learning, and self-reflection. Currently, I build the React frontend for a cybersecurity SaaS platform at condignum in Vienna. Previously, I developed an interactive Online Self Assessment at TU Wien from initial proof of concept to a mandatory part of the informatics admission process.",
+		"I completed my Master's in Media and Human-Centered Computing at TU Wien, where my thesis on collaborative interactive articles on an infinite canvas received the Different Brilliant award at IConCMT 2023. During my studies, I focused on web-based experiences for knowledge creation and insight generation. My work combines frontend engineering, UI/UX design, information visualization, and human-computer interaction.",
+		"Outside of technology, I enjoy grabbing my camera and exploring less-traveled paths by bike, or working on my bikes. Alongside my education, I worked in agriculture and earned diplomas in agriculture and viticulture.",
 	],
 	contact: [
 		{
