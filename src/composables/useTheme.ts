@@ -9,8 +9,8 @@ export type Theme = "light" | "dark";
  * is stored, and a change of the OS setting hands control back to it.
  */
 export function useTheme() {
-	const media = window.matchMedia("(prefers-color-scheme: dark)");
-	const theme = ref<Theme>(media.matches ? "dark" : "light");
+	const theme = ref<Theme>("light");
+	let media: MediaQueryList | undefined;
 
 	function onSystemChange(event: MediaQueryListEvent) {
 		delete document.documentElement.dataset.theme;
@@ -67,8 +67,12 @@ export function useTheme() {
 		});
 	}
 
-	onMounted(() => media.addEventListener("change", onSystemChange));
-	onBeforeUnmount(() => media.removeEventListener("change", onSystemChange));
+	onMounted(() => {
+		media = window.matchMedia("(prefers-color-scheme: dark)");
+		theme.value = media.matches ? "dark" : "light";
+		media.addEventListener("change", onSystemChange);
+	});
+	onBeforeUnmount(() => media?.removeEventListener("change", onSystemChange));
 
 	return { theme, toggle };
 }

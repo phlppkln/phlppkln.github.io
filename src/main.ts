@@ -1,6 +1,6 @@
-import { createApp } from "vue";
+import { createSSRApp } from "vue";
 import App from "./App.vue";
 import { reveal } from "./directives/reveal";
 import "./styles.css";
 
-createApp(App).directive("reveal", reveal).mount("#app");
+createSSRApp(App).directive("reveal", reveal).mount("#app");
