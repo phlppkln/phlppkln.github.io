@@ -4,22 +4,17 @@ import ContactLinks from "./ContactLinks.vue";
 </script>
 
 <template>
-	<section id="intro" class="section section--intro">
+	<section id="about" class="section section--intro">
 		<div class="identity">
 			<div class="headline" v-reveal>
 				<h1 class="name">{{ profile.name }}</h1>
-				<p class="role">
-					{{ profile.role }} <span class="location">{{ profile.location }}</span>
-				</p>
+				<div class="subheader">
+					<p class="role">
+						{{ profile.role }} <span class="location">{{ profile.location }}</span>
+					</p>
+					<ContactLinks class="contact" />
+				</div>
 			</div>
-
-			<p v-if="profile.pitch" class="pitch" v-reveal="40">{{ profile.pitch }}</p>
-
-			<ul class="focus" v-reveal="100">
-				<li v-for="item in profile.focus" :key="item">{{ item }}</li>
-			</ul>
-
-			<ContactLinks class="contact" v-reveal="160" />
 
 			<!--
 				The icons above carry no visible text, so on paper the contact
@@ -30,6 +25,20 @@ import ContactLinks from "./ContactLinks.vue";
 					link.href.replace(/^(mailto:|https:\/\/(www\.)?)/, "").replace(/\/$/, "")
 				}}</span>
 			</p>
+
+			<ul class="focus" v-reveal="60">
+				<li v-for="item in profile.focus" :key="item">{{ item }}</li>
+			</ul>
+
+			<div class="prose">
+				<p
+					v-for="(paragraph, index) in profile.about"
+					:key="index"
+					v-reveal="110 + index * 80"
+				>
+					{{ paragraph }}
+				</p>
+			</div>
 		</div>
 	</section>
 </template>
@@ -42,14 +51,13 @@ import ContactLinks from "./ContactLinks.vue";
  */
 .section--intro {
 	padding-top: 2.75rem;
-	padding-bottom: 3.5rem;
+	padding-bottom: 4rem;
 }
-
 
 .identity {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
+	gap: 1.35rem;
 }
 
 .headline {
@@ -64,6 +72,13 @@ import ContactLinks from "./ContactLinks.vue";
 	letter-spacing: -0.015em;
 	line-height: 1.2;
 	color: var(--text);
+}
+
+.subheader {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
 }
 
 .role {
@@ -85,11 +100,10 @@ import ContactLinks from "./ContactLinks.vue";
 	color: var(--muted);
 }
 
-.pitch {
-	max-width: 58ch;
-	font-size: 1.02rem;
-	line-height: 1.65;
-	color: var(--text);
+/* Keeps the 2.25rem icon hit targets inline without inflating subheader height */
+.contact {
+	margin: -0.25rem 0;
+	gap: 0.15rem;
 }
 
 .print-contact {
@@ -139,9 +153,20 @@ import ContactLinks from "./ContactLinks.vue";
 	border-left: 1px solid var(--line-strong);
 }
 
-/* Optically aligns the first icon glyph with the text above */
-.contact {
-	margin-left: -0.5rem;
+.prose {
+	max-width: 64ch;
+	margin-top: 0.4rem;
+}
+
+.prose p {
+	margin-bottom: 1.25rem;
+	font-size: 1.0125rem;
+	line-height: 1.8;
+	color: var(--text);
+}
+
+.prose p:last-child {
+	margin-bottom: 0;
 }
 
 .print-only {

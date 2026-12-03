@@ -6,7 +6,7 @@ Standard pnpm scripts (see `package.json`). No test suite or lint script exists.
 
 ## Architecture
 
-Minimal one-page portfolio: vanilla Vue 3 + TypeScript on Vite, no UI/CSS framework, no animation library. Single-page app (`src/App.vue`) composed of section components rendered in order: `IntroSection`, `AboutSection`, `SkillsSection`, `TimelineSection`, `ProjectsSection`. Nav highlighting for the current section is driven by `src/composables/useActiveSection.ts`.
+Minimal one-page portfolio: vanilla Vue 3 + TypeScript on Vite, no UI/CSS framework, no animation library. Single-page app (`src/App.vue`) composed of section components rendered in order: `IntroSection` (hero + about prose), `SkillsSection`, `TimelineSection`, `ProjectsSection`. Nav highlighting for the current section is driven by `src/composables/useActiveSection.ts`.
 
 **Content is separated from components** — all copy lives in `src/data/`, not inline in `.vue` files:
 

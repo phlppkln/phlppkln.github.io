@@ -6,13 +6,12 @@ import { useActiveSection } from "./composables/useActiveSection";
 import { useTheme } from "./composables/useTheme";
 import HeroMark from "./components/HeroMark.vue";
 import IntroSection from "./components/IntroSection.vue";
-import AboutSection from "./components/AboutSection.vue";
 import SkillsSection from "./components/SkillsSection.vue";
 import TimelineSection from "./components/TimelineSection.vue";
 import ProjectsSection from "./components/ProjectsSection.vue";
 import ContactLinks from "./components/ContactLinks.vue";
 
-const { active } = useActiveSection(["intro", "about", "skills", "timeline", "projects"]);
+const { active } = useActiveSection(["about", "skills", "timeline", "projects"]);
 const { theme, toggle: toggleTheme } = useTheme();
 
 /**
@@ -137,7 +136,7 @@ const year = new Date().getFullYear();
 		</div>
 	</header>
 
-	<main>
+	<main id="intro">
 		<HeroMark
 			:sections="sections"
 			:active="active"
@@ -145,7 +144,6 @@ const year = new Date().getFullYear();
 			@pinned="pinned = $event"
 		/>
 		<IntroSection />
-		<AboutSection />
 		<SkillsSection />
 		<TimelineSection />
 		<ProjectsSection />
