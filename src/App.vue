@@ -90,6 +90,7 @@ const year = new Date().getFullYear();
 					v-for="section in sections"
 					:key="section.id"
 					:class="{ 'is-active': active === section.id }"
+					:aria-current="active === section.id ? 'location' : undefined"
 					:href="`#${section.id}`"
 					>{{ section.label }}</a
 				>

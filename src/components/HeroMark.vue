@@ -56,11 +56,11 @@ const REED_COUNT = 72;
  * opaque, so that is the least room that keeps the rider whole at the
  * summit; under the baseline sits the current sector's bar (see below).
  */
-const HERO = { viewH: 212, baseY: 178, fieldX1: 430, amp: 1, discX: 524, rider: 1.15 };
+const HERO = { viewH: 148, baseY: 128, fieldX1: 430, amp: 0.65, discX: 524, rider: 1 };
 const RIDGE = { viewH: 61, baseY: 45, fieldX1: 566, amp: 0.18, discX: 600, rider: 0.74 };
 
 /** Scroll distance over which the hero pose collapses into the ridge. */
-const COLLAPSE_PX = 220;
+const COLLAPSE_PX = 160;
 
 const compact = ref(0);
 const progress = ref(0);
@@ -290,16 +290,14 @@ const hovered = ref("");
 const lit = computed(() => hovered.value || props.active);
 const litSector = computed(() => sectors.value.find((s) => s.id === lit.value));
 
-/** View units → percentage of the band, for the HTML labels under the SVG. */
-const pct = (units: number) => `${((units / VIEW_W) * 100).toFixed(3)}%`;
 /** Arrival flare on the clay disc over the last stretch of the page. */
 const arrival = computed(() => smooth(clamp((progress.value - 0.9) / 0.1, 0, 1)));
 
 /* ── Rings ─────────────────────────────────────────────────────── */
 
 const CIRCLE_X = HERO.discX;
-const R_OUTER = 76;
-const R_INNER = 46;
+const R_OUTER = 52;
+const R_INNER = 32;
 /* Derived, not typed in: the outer ring rests exactly on the hero baseline. */
 const CIRCLE_Y = HERO.baseY - R_OUTER;
 
@@ -319,7 +317,7 @@ function arcPath(r: number, from: number, to: number) {
 	return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
 
-const outerArc = arcPath(90, 298, 46);
+const outerArc = arcPath(62, 298, 46);
 
 /* ── Scroll ────────────────────────────────────────────────────── */
 
@@ -552,7 +550,7 @@ onBeforeUnmount(() => {
 							:key="sector.id"
 							:href="`#${sector.id}`"
 							:class="{ 'is-active': sector.id === active }"
-							:style="{ left: pct(sector.x0), width: pct(sector.x1 - sector.x0) }"
+							:aria-current="sector.id === active ? 'location' : undefined"
 							@mouseenter="hovered = sector.id"
 							@mouseleave="hovered = ''"
 							@focus="hovered = sector.id"
@@ -575,8 +573,8 @@ onBeforeUnmount(() => {
 	z-index: 5;
 	/* Reserves the hero pose's height for the whole page — see template */
 	width: 100%;
-	aspect-ratio: 640 / 212;
-	margin-top: 2.5rem;
+	aspect-ratio: 640 / 148;
+	margin-top: 1.25rem;
 	pointer-events: none;
 	/* The topbar loses its nav row on phones once pinned; glide up, don't jump */
 	transition: top var(--base) var(--ease);
@@ -645,8 +643,12 @@ onBeforeUnmount(() => {
  * band pins, a beat after the topbar's copy has faded.
  */
 .labels {
-	position: relative;
-	height: var(--ridge-nav-h);
+	display: flex;
+	align-items: stretch;
+	justify-content: space-between;
+	gap: 0.25rem;
+	min-height: var(--ridge-nav-h);
+	padding: 0 3.75%;
 	opacity: 0;
 	transform: translateY(100%);
 	transition:
@@ -661,17 +663,17 @@ onBeforeUnmount(() => {
 }
 
 .labels a {
-	position: absolute;
-	top: 0;
-	bottom: 0;
+	flex: 1 1 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	min-width: 0;
+	padding: 0.25rem 0.35rem;
 	font-family: var(--font-heading);
-	font-size: 0.66rem;
+	font-size: 0.75rem;
 	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: 0.11em;
+	letter-spacing: 0.08em;
 	white-space: nowrap;
 	color: var(--muted);
 	text-decoration: none;
@@ -694,9 +696,13 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 40rem) {
+	.labels {
+		padding: 0;
+	}
+
 	.labels a {
-		font-size: 0.58rem;
-		letter-spacing: 0.08em;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
 	}
 }
 

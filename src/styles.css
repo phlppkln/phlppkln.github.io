@@ -40,13 +40,13 @@
 
 	/*
 	 * Height of the collapsed hero ridge: it keeps the SVG's width and its
-	 * scrolled viewBox is 640 x 59, so the band is 9.2% of the content
+	 * scrolled viewBox is 640 x 61, so the band is 9.53% of the content
 	 * width. Set here because `scroll-padding-top` has to account for it,
 	 * and overridden per-breakpoint nowhere.
 	 */
-	--ridge-h: calc((min(48rem, 100vw) - 2 * 1.75rem) * 0.092);
+	--ridge-h: calc((min(48rem, 100vw) - 2 * 1.75rem) * 0.0953);
 	/* The sector-label row that opens under the ridge once it is pinned. */
-	--ridge-nav-h: 1.9rem;
+	--ridge-nav-h: 2.25rem;
 	--topbar-h: 3.5rem;
 
 	--font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -57,6 +57,12 @@
 	--fast: 160ms;
 	--base: 260ms;
 	--slow: 520ms;
+}
+
+@media (max-width: 40rem), (pointer: coarse) {
+	:root {
+		--ridge-nav-h: 2.75rem;
+	}
 }
 
 /*

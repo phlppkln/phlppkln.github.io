@@ -52,7 +52,7 @@ import ContactLinks from "./ContactLinks.vue";
  * to be its bottom margin lives here now.
  */
 .section--intro {
-	padding-top: 2.75rem;
+	padding-top: 1.75rem;
 	padding-bottom: 4rem;
 }
 
@@ -187,7 +187,7 @@ import ContactLinks from "./ContactLinks.vue";
 
 @media (max-width: 40rem) {
 	.section--intro {
-		padding-top: 2rem;
+		padding-top: 1.25rem;
 	}
 }
 </style>
