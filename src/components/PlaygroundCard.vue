@@ -12,34 +12,35 @@ const expanded = ref(false);
 		unfinished side projects, not case studies.
 	-->
 	<article class="playground" :class="{ 'playground--open': expanded }">
-		<h3 class="visually-hidden">Playground</h3>
-
-		<button
-			class="playground-head"
-			type="button"
-			:aria-expanded="expanded"
-			aria-controls="playground-items"
-			:aria-label="`Playground — ${expanded ? 'show less' : 'show more'}`"
-			@click="expanded = !expanded"
-		>
-			<span class="meta">
+		<div class="playground-head">
+			<div class="meta">
 				<span>Work in progress</span>
 				<span class="meta-sep" aria-hidden="true">·</span>
 				<span>{{ playground.length }} {{ playground.length === 1 ? "project" : "projects" }}</span>
 				<span class="chevron" aria-hidden="true"></span>
-			</span>
-			<span class="title">Playground</span>
-			<span class="subtitle">{{ playgroundIntro }}</span>
-		</button>
+			</div>
+			<h3 class="title-wrap">
+				<button
+					class="title"
+					type="button"
+					:aria-expanded="expanded"
+					aria-controls="playground-items"
+					@click="expanded = !expanded"
+				>
+					Playground
+				</button>
+			</h3>
+			<p class="subtitle">{{ playgroundIntro }}</p>
+		</div>
 
 		<div
 			id="playground-items"
 			class="disclosure"
 			:class="{ 'is-open': expanded }"
 			role="region"
-			aria-label="Playground — projects"
+			aria-label="Playground projects"
 		>
-			<div class="disclosure-clip">
+			<div class="disclosure-clip" :inert="!expanded">
 				<ul class="items">
 					<li v-for="item in playground" :key="item.id" class="item">
 						<a :href="item.href" target="_blank" rel="noopener" class="item-title">
@@ -71,27 +72,24 @@ const expanded = ref(false);
 }
 
 @supports selector(:has(*)) {
-	.playground:has(.playground-head:focus-visible) {
+	.playground:has(.title:focus-visible) {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
 
-	.playground-head:focus-visible {
+	.title:focus-visible {
 		outline: none;
 	}
 }
 
 .playground-head {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 0.4rem;
 	width: 100%;
 	padding: 1.25rem 1.5rem;
-	background: none;
-	border: 0;
-	font: inherit;
-	color: inherit;
 	text-align: left;
 	cursor: pointer;
 }
@@ -135,14 +133,30 @@ const expanded = ref(false);
 	border-color: var(--accent);
 }
 
+.title-wrap {
+	margin: 0;
+	font: inherit;
+}
+
 .title {
+	padding: 0;
+	background: none;
+	border: 0;
 	font-family: var(--font-heading);
 	font-size: 1.1rem;
 	font-weight: 500;
 	line-height: 1.3;
 	letter-spacing: -0.012em;
 	color: var(--text);
+	text-align: left;
+	cursor: pointer;
 	transition: color var(--fast) var(--ease);
+}
+
+.title::after {
+	content: "";
+	position: absolute;
+	inset: 0;
 }
 
 .playground:hover .title {
@@ -214,12 +228,13 @@ const expanded = ref(false);
 }
 
 .tag {
-	padding: 0.15rem 0.5rem;
-	border-radius: var(--radius);
+	padding: 0.2rem 0.65rem;
+	border-radius: var(--radius-pill);
 	background: var(--surface-sunken);
-	font-size: 0.72rem;
-	letter-spacing: 0.01em;
-	line-height: 1.6;
+	font-size: 0.76rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.5;
 	color: var(--muted);
 }
 

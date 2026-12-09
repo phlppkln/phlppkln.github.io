@@ -16,39 +16,40 @@ function imagesAfter(section?: ProjectImage["after"]) {
 <template>
 	<article class="card" :class="{ 'card--open': expanded }">
 		<!--
-			The whole head is the click target, which would otherwise make the
-			button's accessible name the entire card text. A hidden heading
-			keeps the document outline, and aria-label keeps the control's own
-			name short. (A real <h3> cannot live inside <button> — headings are
-			flow content, buttons take phrasing content.)
+			The disclosure button lives inside the heading so its accessible name
+			is the project title (WCAG 2.5.3 / 4.1.2), while org, subtitle,
+			summary, and tags remain readable siblings in the accessibility tree.
+			A stretched ::after overlay keeps the whole header clickable.
 		-->
-		<h3 class="visually-hidden">{{ project.title }}</h3>
-
-		<button
-			class="card-head"
-			type="button"
-			:aria-expanded="expanded"
-			:aria-controls="`details-${project.id}`"
-			:aria-label="`${project.title}: ${expanded ? 'show less' : 'show more'}`"
-			@click="$emit('toggle')"
-		>
-			<span class="meta">
+		<div class="card-head">
+			<div class="meta">
 				<span>{{ project.org }}</span>
 				<span v-if="project.period" class="meta-sep" aria-hidden="true">·</span>
 				<span v-if="project.period">{{ project.period }}</span>
 				<span class="chevron" aria-hidden="true"></span>
-			</span>
+			</div>
 
-			<span class="title">{{ project.title }}</span>
-			<span class="subtitle">{{ project.subtitle }}</span>
-			<span class="summary">{{ project.summary }}</span>
+			<h3 class="title-wrap">
+				<button
+					class="title"
+					type="button"
+					:aria-expanded="expanded"
+					:aria-controls="`details-${project.id}`"
+					@click="$emit('toggle')"
+				>
+					{{ project.title }}
+				</button>
+			</h3>
 
-			<span class="tags">
-				<span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
-			</span>
+			<p class="subtitle">{{ project.subtitle }}</p>
+			<p class="summary">{{ project.summary }}</p>
 
-			<span class="hint">{{ expanded ? "Show less" : "Show details" }}</span>
-		</button>
+			<ul class="tags" aria-label="Topics">
+				<li v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</li>
+			</ul>
+
+			<span class="hint" aria-hidden="true">{{ expanded ? "Show less" : "Show details" }}</span>
+		</div>
 
 		<!--
 			Collapsed with a 0fr → 1fr grid row rather than v-show, so the
@@ -62,7 +63,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 			role="region"
 			:aria-label="`${project.title} details`"
 		>
-			<div class="disclosure-clip">
+			<div class="disclosure-clip" :inert="!expanded">
 				<div class="card-body">
 					<!--
 						A figure without a section leads the expanded view: the
@@ -196,27 +197,24 @@ function imagesAfter(section?: ProjectImage["after"]) {
  * indicator at all.
  */
 @supports selector(:has(*)) {
-	.card:has(.card-head:focus-visible) {
+	.card:has(.title:focus-visible) {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
 
-	.card-head:focus-visible {
+	.title:focus-visible {
 		outline: none;
 	}
 }
 
 .card-head {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 0.55rem;
 	width: 100%;
 	padding: 1.5rem;
-	background: none;
-	border: 0;
-	font: inherit;
-	color: inherit;
 	text-align: left;
 	cursor: pointer;
 }
@@ -259,14 +257,30 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	border-color: var(--accent);
 }
 
+.title-wrap {
+	margin: 0;
+	font: inherit;
+}
+
 .title {
+	padding: 0;
+	background: none;
+	border: 0;
 	font-family: var(--font-heading);
 	font-size: 1.22rem;
 	font-weight: 600;
 	line-height: 1.3;
 	letter-spacing: -0.018em;
 	color: var(--text);
+	text-align: left;
+	cursor: pointer;
 	transition: color var(--fast) var(--ease);
+}
+
+.title::after {
+	content: "";
+	position: absolute;
+	inset: 0;
 }
 
 .card:hover .title {
@@ -290,6 +304,8 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	flex-wrap: wrap;
 	gap: 0.38rem;
 	margin-top: 0.4rem;
+	list-style: none;
+	padding-left: 0;
 }
 
 .tag {
