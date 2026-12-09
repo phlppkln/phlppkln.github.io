@@ -65,6 +65,13 @@ function imagesAfter(section?: ProjectImage["after"]) {
 		>
 			<div class="disclosure-clip" :inert="!expanded">
 				<div class="card-body">
+					<p
+						v-if="project.details.note && !project.details.images?.length"
+						class="note note--top"
+					>
+						{{ project.details.note }}
+					</p>
+
 					<!--
 						A figure without a section leads the expanded view: the
 						reader gets the picture first and the prose after. One
@@ -134,7 +141,10 @@ function imagesAfter(section?: ProjectImage["after"]) {
 						</ul>
 					</template>
 
-					<p v-if="project.details.note" class="note">
+					<p
+						v-if="project.details.note && project.details.images?.length"
+						class="note"
+					>
 						{{ project.details.note }}
 					</p>
 				</div>
@@ -451,6 +461,15 @@ h4 + ul {
 	border-top: 1px solid var(--line);
 	font-size: 0.85rem;
 	color: var(--faint);
+}
+
+.note--top {
+	margin-top: 0;
+	margin-bottom: 1.25rem;
+	padding-top: 0;
+	padding-bottom: 0.75rem;
+	border-top: 0;
+	border-bottom: 1px solid var(--line);
 }
 
 @media (max-width: 40rem) {

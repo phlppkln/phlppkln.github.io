@@ -83,6 +83,10 @@ export const projects: Project[] = [
 			],
 			outcome:
 				"Modernized the platform tech stack, integrated AI into the development workflow, and streamlined deployment workflows.",
+			// TODO: write reflection in your own voice (e.g., a cross-view propagation or shared pattern trade-off)
+			reflection: "",
+			// TODO: populate designStack (e.g., UI/UX audits, shared design patterns, AI-assisted prototyping, information visualization)
+			designStack: [],
 			techStack: [
 				"React",
 				"JavaScript",
