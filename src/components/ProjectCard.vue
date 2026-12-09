@@ -474,6 +474,9 @@ h4 + ul {
 		border-color: var(--line-strong);
 		box-shadow: none;
 		transform: none;
+	}
+
+	.card-head {
 		break-inside: avoid;
 	}
 
@@ -498,6 +501,13 @@ h4 + ul {
 	.chevron,
 	.hint {
 		display: none;
+	}
+
+	.links a::after {
+		content: " (" attr(href) ")";
+		font-size: 0.85em;
+		color: var(--faint);
+		word-break: break-all;
 	}
 }
 </style>

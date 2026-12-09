@@ -445,7 +445,8 @@ footer {
 @media print {
 	.topbar,
 	.skip-link,
-	.theme-toggle {
+	.theme-toggle,
+	.footer-contact {
 		display: none;
 	}
 }

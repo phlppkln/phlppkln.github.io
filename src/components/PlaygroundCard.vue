@@ -267,5 +267,13 @@ const expanded = ref(false);
 	.chevron {
 		display: none;
 	}
+
+	.item-title::after {
+		content: " (" attr(href) ")";
+		font-weight: 400;
+		font-size: 0.85em;
+		color: var(--faint);
+		word-break: break-all;
+	}
 }
 </style>

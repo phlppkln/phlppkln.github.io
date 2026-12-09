@@ -905,18 +905,9 @@ onBeforeUnmount(() => {
 	}
 }
 
-/* On paper there is no scroll position to report, so the rider goes */
+/* On paper there is no scroll position to report; lead directly with the name */
 @media print {
 	.ridge {
-		position: static;
-	}
-
-	.ridge-band::before {
-		box-shadow: none;
-	}
-
-	.rider,
-	.ridge-nav {
 		display: none;
 	}
 }
