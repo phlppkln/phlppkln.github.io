@@ -26,7 +26,9 @@ import ContactLinks from "./ContactLinks.vue";
 				}}</span>
 			</p>
 
-			<ul class="focus" v-reveal="60">
+			<p class="positioning" v-reveal="40">{{ profile.positioning }}</p>
+
+			<ul class="focus" v-reveal="80">
 				<li v-for="item in profile.focus" :key="item">{{ item }}</li>
 			</ul>
 
@@ -119,6 +121,15 @@ import ContactLinks from "./ContactLinks.vue";
 	content: "·";
 	margin-right: 0.6rem;
 	color: var(--faint);
+}
+
+.positioning {
+	max-width: 58ch;
+	font-size: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
+	font-weight: 500;
+	line-height: 1.6;
+	letter-spacing: -0.01em;
+	color: var(--text);
 }
 
 /*
