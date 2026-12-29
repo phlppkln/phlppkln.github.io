@@ -34,6 +34,6 @@ export const profile = {
 	/** The file lives in public/. Replace it there under the same name to update it. */
 	cv: {
 		label: "Download CV",
-		href: "/data/CV_public.pdf",
+		href: "/data/Philipp_Klein_CV.pdf",
 	},
 };
