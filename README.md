@@ -34,7 +34,7 @@ All text lives in `src/data/`, separated from the components:
 | `src/data/timeline.ts` | timeline entries (one line each)                             |
 | `src/data/projects.ts` | project cards: summary shown collapsed, details when expanded |
 
-The CV behind the "Download CV" link is `public/philipp-klein-cv.pdf`. To update it,
+The CV behind the "Download CV" link is `public/data/cv_public.pdf`. To update it,
 replace that file and keep the name.
 
 The timeline section is **hidden while `timeline` is empty**, so the page stays
