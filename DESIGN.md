@@ -213,6 +213,7 @@ Minimal circular ghost buttons used for contact links (`2.25rem × 2.25rem`) and
 - **Shape:** Full circle (`50%` / `999px`).
 - **Default:** Transparent background, `Slate Muted` (`#4a5868`) `1.15rem` SVG icon, no border.
 - **Hover / Focus:** Switches icon to `Oceanic Teal` (`#0c726c`) over `Oceanic Teal Soft` (`rgb(12 114 108 / 0.08)`); contact links lift `translateY(-1px)` and press back to `0` on `:active`. Focus shows a `2px` `Oceanic Teal` outline with `3px` offset.
+- **CV Download:** Sits after the contact icons and is the only one with visible text (`0.85rem`, weight `500`). Same colors and motion, with a full-pill hover wash instead of a circle.
 - **Theme Toggle Morph:** Single SVG transitions between sun and crescent moon over `520ms` via scale, rotation, and a sliding SVG mask.
 
 ### Chips (Focus Pills, Project Tags & Kind Badges)
