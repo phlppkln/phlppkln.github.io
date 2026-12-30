@@ -49,8 +49,8 @@
 	--ridge-nav-h: 2.25rem;
 	--topbar-h: 3.5rem;
 
-	--font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-	--font-body: "Inter", system-ui, -apple-system, sans-serif;
+	--font-heading: "Schibsted Grotesk", "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif;
+	--font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif;
 
 	/* Motion: one curve and three durations, used everywhere */
 	--ease: cubic-bezier(0.22, 0.61, 0.24, 1);

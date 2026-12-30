@@ -173,30 +173,8 @@ function imagesAfter(section?: ProjectImage["after"]) {
 }
 
 .card--open {
-	border-color: var(--line-strong);
+	border-color: var(--accent);
 	box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 0.045);
-}
-
-/*
- * A soft accent bar runs inside the left edge of an open card to anchor
- * whichever case study is currently expanded.
- */
-.card::before {
-	content: "";
-	position: absolute;
-	top: 0.75rem;
-	bottom: 0.75rem;
-	left: 0;
-	width: 3px;
-	border-radius: 0 3px 3px 0;
-	background: var(--accent);
-	transform: scaleY(0);
-	transform-origin: top center;
-	transition: transform var(--base) var(--ease);
-}
-
-.card--open::before {
-	transform: scaleY(1);
 }
 
 /*
@@ -497,10 +475,6 @@ h4 + ul {
 
 	.card-head {
 		break-inside: avoid;
-	}
-
-	.card::before {
-		display: none;
 	}
 
 	.disclosure {

@@ -28,31 +28,31 @@ colors:
   twilight-line-strong: "#364456"
 typography:
   display:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Schibsted Grotesk, Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(1.9rem, 1.4rem + 2vw, 2.7rem)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Schibsted Grotesk, Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(1.55rem, 1.25rem + 1.2vw, 1.95rem)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.022em"
   title:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Schibsted Grotesk, Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif"
     fontSize: "1.22rem"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.018em"
   body:
-    fontFamily: "Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "-0.004em"
   label:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Schibsted Grotesk, Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.4
@@ -128,7 +128,7 @@ Everything on the surface is refined and restrained. Quiet surfaces, hairline ti
 An airy neutral foundation of warm alabaster and deep slate anchors a single oceanic teal accent, paired with a twilight dark theme that follows the OS preference unless toggled manually.
 
 ### Primary
-- **Oceanic Teal** (`#0c726c`, dark **Seafoam Teal** `#4ec4b8`): Interactive links, active navigation underlines, role title, expanded card left-edge anchor bar, section-mark accent strokes, focus rings, and the travelled portion of the hero ridge.
+- **Oceanic Teal** (`#0c726c`, dark **Seafoam Teal** `#4ec4b8`): Interactive links, active navigation underlines, role title, expanded card border, section-mark accent strokes, focus rings, and the travelled portion of the hero ridge.
 - **Oceanic Teal Deep** (`#085752`, dark **Seafoam Teal Hover** `#7ad6cc`): Hover state for text links and project card expansion hints.
 - **Oceanic Teal Soft** (`rgb(12 114 108 / 0.08)`, dark `rgb(78 196 184 / 0.12)`): Hover wash behind circular icon buttons (contact links and theme toggle).
 
@@ -152,10 +152,10 @@ An airy neutral foundation of warm alabaster and deep slate anchors a single oce
 
 ## Typography
 
-**Display Font:** Plus Jakarta Sans (with Inter, system-ui, -apple-system, sans-serif fallback)
-**Body Font:** Inter (with system-ui, -apple-system, sans-serif fallback)
+**Display Font:** Schibsted Grotesk (with Atkinson Hyperlegible Next, system-ui, -apple-system, sans-serif fallback)
+**Body Font:** Atkinson Hyperlegible Next (with system-ui, -apple-system, sans-serif fallback)
 
-**Character:** Geometric warmth meets editorial legibility. Plus Jakarta Sans brings a calm, slightly rounded precision to names, headings, dates, and chart labels with tight negative tracking, while Inter carries dense case-study prose with open counters and generous line height.
+**Character:** Editorial clarity with a legibility focus. Schibsted Grotesk, drawn for a news publisher, gives names, headings, dates, and chart labels a firm, compact voice with tight negative tracking, while Atkinson Hyperlegible Next, designed to keep similar letterforms distinct, carries dense case-study prose with generous line height.
 
 ### Hierarchy
 - **Display** (`600`, `clamp(1.9rem, 1.4rem + 2vw, 2.7rem)`, line-height `1.2`, letter-spacing `-0.015em`): Page name (`h1`) in the intro, kept a clear step above section headings.
@@ -187,7 +187,7 @@ Surfaces are flat at rest and lifted on state. Hairline `1px` borders (`#e5e9ee`
 ### Shadow Vocabulary
 - **Card Rest** (`box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.03)`): Barely perceptible grounding under white project cards on alabaster paper.
 - **Card Hover** (`box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 0.045), 0 10px 24px rgb(var(--shadow-rgb) / 0.05)`): Paired with `translateY(-2px)` to signal expandability on hover.
-- **Card Open** (`box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 0.045)`): Calmer settled lift once a card is expanded, paired with the `3px` left Oceanic Teal anchor bar.
+- **Card Open** (`box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 0.045)`): Calmer settled lift once a card is expanded, paired with a `1px` Oceanic Teal border.
 - **Active Tab Pill** (`box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.08)`): Lifts the selected timeline tab off its sunken pill track.
 - **Pinned Ridge** (`box-shadow: 0 1px 0 rgb(var(--shadow-rgb) / calc(0.05 * var(--compact, 0))), 0 10px 24px -12px rgb(var(--shadow-rgb) / calc(0.22 * var(--compact, 0)))`): Scroll-proportional shadow that fades in as the hero mark collapses into the sticky bar.
 
@@ -220,28 +220,28 @@ Minimal circular ghost buttons used for contact links (`2.25rem × 2.25rem`) and
 Quiet informational pills that aid scanning without competing with headings or links.
 - **Focus Pills (Intro):** `Sunken Mist` (`#eff2f5`) background, `1px` `Hairline Mist` (`#e5e9ee`) border, `999px` radius, `0.28rem 0.72rem` padding, `0.825rem` medium `Slate Muted` text.
 - **Project Tags:** `Sunken Mist` background, borderless, `999px` radius, `0.2rem 0.65rem` padding, `0.76rem` medium `Slate Muted` text.
-- **Timeline Kind Badges:** Inline `Sunken Mist` pill (`0.1rem 0.55rem` padding, `0.72rem` `Plus Jakarta Sans` weight `500`).
+- **Timeline Kind Badges:** Inline `Sunken Mist` pill (`0.1rem 0.55rem` padding, `0.72rem` `Schibsted Grotesk` weight `500`).
 
 ### Segmented Pill Tabs (Timeline)
 A soft sunken track holding a lifted active pill, keeping category switching tactile without extra chrome.
 - **Track:** Inline-flex container with `Sunken Mist` (`#eff2f5`) fill, `1px` `Hairline Mist` border, `999px` radius, `0.25rem` padding and gap.
-- **Inactive Tab:** Transparent background, `Slate Muted` text (`0.85rem` `Plus Jakarta Sans` weight `500`), `0.4rem 0.95rem` padding, `999px` radius; darkens to `Deep Slate Ink` on hover.
+- **Inactive Tab:** Transparent background, `Slate Muted` text (`0.85rem` `Schibsted Grotesk` weight `500`), `0.4rem 0.95rem` padding, `999px` radius; darkens to `Deep Slate Ink` on hover.
 - **Active Tab:** `Crisp Surface` (`#ffffff`) fill, `Deep Slate Ink` (`#18222c`) text at weight `600`, `Active Tab Pill` shadow (`0 1px 2px rgb(var(--shadow-rgb) / 0.08)`).
 - **Print:** Track hides; all tab panels print in sequence with `print-only` headings.
 
 ### Cards (Expandable Project Cards & Playground)
 Scannable summary containers that reveal full case studies in place via a smooth CSS `grid-template-rows: 0fr → 1fr` disclosure, keeping content in the DOM for print.
 - **Corner Style:** Softly rounded (`0.85rem`).
-- **Background & Border:** `Crisp Surface` (`#ffffff`) with `1px` `Hairline Mist` (`#e5e9ee`) border, shifting to `Hairline Slate` (`#cfd6df`) on hover and when open.
+- **Background & Border:** `Crisp Surface` (`#ffffff`) with `1px` `Hairline Mist` (`#e5e9ee`) border, shifting to `Hairline Slate` (`#cfd6df`) on hover.
 - **Shadow Strategy:** `Card Rest` shadow at rest; `Card Hover` + `translateY(-2px)` on hover; `Card Open` when expanded.
-- **Open Anchor:** A `3px` wide `Oceanic Teal` vertical bar (`border-radius: 0 3px 3px 0`) scales in from the top along the left inner edge (`0.75rem` inset top and bottom).
+- **Open Anchor:** The full `1px` border turns `Oceanic Teal` while the card is expanded. No side stripe.
 - **Focus Ring:** Uses `:has(.card-head:focus-visible)` to ring the entire card with a `2px` `Oceanic Teal` outline (`3px` offset), falling back to the inner button where `:has()` is unsupported.
 - **Internal Padding:** `1.5rem` header (`1.25rem` below `40rem`); `0.25rem 1.5rem 1.65rem` expanded body separated by a `1px` `Hairline Mist` top rule.
 - **Playground Variant:** Quieter unboxed feel — transparent ground, `1px dashed` `Hairline Slate` border, no elevation shadow, uppercase `0.7rem` kicker.
 
 ### Navigation (Topbar & Pinned Ridge Axis)
 Dual-stage navigation that hands off seamlessly from the sticky topbar to the pinned hero ridge.
-- **Topbar:** Sticky `Alabaster Paper` (`#fafaf8`), transparent bottom border that earns a `1px` `Hairline Mist` rule once scrolled (`>12px`) while unpinned. Brand in `0.925rem` `Plus Jakarta Sans` weight `600`; nav links in `0.85rem` `Slate Muted` with a `1px` left-origin `scaleX` underline on hover and active (`Oceanic Teal`).
+- **Topbar:** Sticky `Alabaster Paper` (`#fafaf8`), transparent bottom border that earns a `1px` `Hairline Mist` rule once scrolled (`>12px`) while unpinned. Brand in `0.925rem` `Schibsted Grotesk` weight `600`; nav links in `0.85rem` `Slate Muted` with a `1px` left-origin `scaleX` underline on hover and active (`Oceanic Teal`).
 - **Ridge Axis Nav:** Once the hero mark pins, topbar links fade out (`inert`) and uppercase `0.66rem` (`0.11em` tracking) chart-axis labels rise into a `1.9rem` row beneath the ridge, with an `Oceanic Teal` `2px` SVG sector bar under the active stretch.
 
 ### Signature Component: Hero Mark & Section Marks
