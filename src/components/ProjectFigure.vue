@@ -4,9 +4,9 @@ import type { ProjectImage } from "../data/projects";
 defineProps<{ image: ProjectImage }>();
 
 /*
- * Image paths in the data are relative to public/. The site is served
- * from a sub-path on GitHub Pages (see vite.config.ts), and Vite does not
- * rewrite bound src attributes, so the base has to be prepended here.
+ * Image paths in the data are relative to public/. Vite does not
+ * rewrite bound src attributes, so the deployment base from vite.config.ts
+ * has to be prepended here.
  */
 const base = import.meta.env.BASE_URL;
 </script>

@@ -162,21 +162,38 @@ An airy neutral foundation of warm alabaster and deep slate anchors a single oce
 - **Headline** (`600`, `clamp(1.55rem, 1.25rem + 1.2vw, 1.95rem)`, line-height `1.2`, letter-spacing `-0.022em`): Major section headings (`h2`), paired inline with an `0.78em` geometric `SectionMark`.
 - **Title** (`600`, `1.22rem` for project cards / `1.075rem` for skill groups, line-height `1.3`, letter-spacing `-0.018em` / `-0.015em`): Project card titles and subsection headings (`h3`). Role subtitle uses `clamp(1.15rem, 1rem + 0.6vw, 1.4rem)` at weight `500` in Oceanic Teal.
 - **Body** (`400`, `1rem` base / `1.0125rem` intro prose / `0.925rem`–`0.95rem` card copy, line-height `1.75`–`1.8`, letter-spacing `-0.004em`): Narrative copy, constrained to `64ch` in the intro and `66ch`–`70ch` inside project cards.
-- **Label** (`500`–`600`, `0.76rem`–`0.85rem`, sentence-case for card subheadings and pills; `0.66rem` uppercase with `0.11em` tracking for pinned ridge axis labels): Metadata, dates, pills, tabs, and navigation links.
+- **Label** (`500`–`600`, `0.76rem`–`0.85rem`, sentence-case for card subheadings and pills; `0.75rem` uppercase with `0.08em` tracking for pinned ridge axis labels): Metadata, dates, pills, tabs, and navigation links.
 
 ### Named Rules
-**The Calm Sentence-Case Rule.** Card subheadings, tabs, pills, and metadata use sentence case rather than shouting all-caps. Uppercase tracking (`0.11em`) is reserved for chart-axis labels under the pinned hero ridge and the quiet playground kicker.
+**The Calm Sentence-Case Rule.** Card subheadings, tabs, pills, and metadata use sentence case rather than shouting all-caps. Uppercase tracking (`0.08em` to `0.11em`) is reserved for chart-axis labels under the pinned hero ridge and the quiet playground kicker.
 
 **The Reading Measure Rule.** Prose never spans the full column unchecked: intro paragraphs cap at `64ch`, card summaries at `66ch`, and expanded project body copy and captions at `70ch`.
+
+## Writing
+
+The page has two kinds of readers. People scan by size, color and spacing; search engines, AI assistants and screen readers get the words, their order and the markup. Copy and structure have to work for both, from one source.
+
+- **Lead with the point.** The first sentence of a summary says what the thing is and who it is for.
+- **Card summary:** two sentences and 60 words at most, true and useful without opening the card. The build enforces the word limit.
+- **Paragraphs:** one idea each. When a paragraph lists steps or features, use a list.
+- **Self-contained sentences.** Name the project or study instead of opening a paragraph with "it" or "this", because sentences get quoted alone.
+- **Numbers carry their meaning:** unit, period and what was counted. Say when data is missing or not public.
+- **Alt text** says what the figure shows; the **caption** says what it demonstrates.
+- **Voice:** natural, professional first person, no em dashes. The build rejects em dashes in `src/data/`.
+
+### Named Rules
+**The Unstyled Test.** Read the page as plain text. If the order, priority or meaning is lost, only the styling was carrying it. Fix the markup or the wording.
+
+**The No Second Version Rule.** Text for machines is generated from `src/data/` and never says more than the page does.
 
 ## Layout
 
 The page is a single centered reading column capped at `48rem` (`--page-width`) with `1.75rem` horizontal gutters (`--page-padding`). Sections stack vertically with `3.75rem` top and bottom padding separated by a single `1px` `Hairline Mist` bottom rule (removed on the final section).
 
-- **Sticky Header & Ridge Handoff:** A sticky topbar (`--topbar-h: 3.5rem`) sits above the hero mark. Once scrolled past `220px`, the hero mark collapses into a shallow pinned ridge (`9.2%` of content width) with a `1.9rem` axis-label nav row underneath, and the topbar's nav links fade out and become `inert`. `scroll-padding-top` accounts for the combined height of topbar + ridge + ridge-nav + `1.5rem`.
+- **Sticky Header & Ridge Handoff:** A sticky topbar (`--topbar-h: 3.5rem`) sits above the hero mark. Once scrolled past `220px`, the hero mark collapses into a shallow pinned ridge (`9.53%` of content width) with a `2.25rem` axis-label nav row underneath, and the topbar's nav links fade out and become `inert`. `scroll-padding-top` accounts for the combined height of topbar + ridge + ridge-nav + `1.5rem`.
 - **Internal Grids:** Skill items flow in an `auto-fill` CSS grid (`minmax(12rem, 1fr)`, `0.15rem` row / `1.75rem` column gap) so readers scan top-to-bottom rather than scrubbing a wall of comma-separated words. Timeline rows use a two-column grid (`9rem 1fr`, `1.25rem` gap). Project cards stack vertically with a `0.75rem` gap.
 - **Responsive Breakpoints:**
-  - `max-width: 40rem` (`640px`): Intro top padding tightens to `2rem`; skill group spacing tightens to `1.6rem`; card padding tightens to `1.25rem`; timeline rows collapse to a single column (`1fr`, `0.2rem` gap); pinned ridge axis labels scale down to `0.58rem`.
+  - `max-width: 40rem` (`640px`): Intro top padding tightens to `1.25rem`; skill group spacing tightens to `1.6rem`; card padding tightens to `1.25rem`; timeline rows collapse to a single column (`1fr`, `0.2rem` gap); pinned ridge axis labels scale down to `0.72rem`.
   - `max-width: 34rem` (`544px`): Topbar wraps its nav links onto a second full-width row (`0.8rem`, `1.05rem` gap) to prevent horizontal overflow, and hides that row completely once the ridge pins so no dead height remains.
 - **Print Layout:** `--page-width` expands to `100%`, body drops to `10.5pt` (`line-height: 1.5`), section padding compresses to `1.25rem 0`, and `break-inside: avoid` protects sections, cards, timeline panels, and figures.
 
@@ -220,7 +237,7 @@ Minimal circular ghost buttons used for contact links (`2.25rem × 2.25rem`) and
 Quiet informational pills that aid scanning without competing with headings or links.
 - **Focus Pills (Intro):** `Sunken Mist` (`#eff2f5`) background, `1px` `Hairline Mist` (`#e5e9ee`) border, `999px` radius, `0.28rem 0.72rem` padding, `0.825rem` medium `Slate Muted` text.
 - **Project Tags:** `Sunken Mist` background, borderless, `999px` radius, `0.2rem 0.65rem` padding, `0.76rem` medium `Slate Muted` text.
-- **Timeline Kind Badges:** Inline `Sunken Mist` pill (`0.1rem 0.55rem` padding, `0.72rem` `Schibsted Grotesk` weight `500`).
+- **Timeline Kind Badges:** Inline `Sunken Mist` pill (`0.1rem 0.55rem` padding, `0.75rem` `Schibsted Grotesk` weight `500`).
 
 ### Segmented Pill Tabs (Timeline)
 A soft sunken track holding a lifted active pill, keeping category switching tactile without extra chrome.
@@ -235,14 +252,14 @@ Scannable summary containers that reveal full case studies in place via a smooth
 - **Background & Border:** `Crisp Surface` (`#ffffff`) with `1px` `Hairline Mist` (`#e5e9ee`) border, shifting to `Hairline Slate` (`#cfd6df`) on hover.
 - **Shadow Strategy:** `Card Rest` shadow at rest; `Card Hover` + `translateY(-2px)` on hover; `Card Open` when expanded.
 - **Open Anchor:** The full `1px` border turns `Oceanic Teal` while the card is expanded. No side stripe.
-- **Focus Ring:** Uses `:has(.card-head:focus-visible)` to ring the entire card with a `2px` `Oceanic Teal` outline (`3px` offset), falling back to the inner button where `:has()` is unsupported.
+- **Focus Ring:** Uses `:has(.title:focus-visible)` to ring the entire card with a `2px` `Oceanic Teal` outline (`3px` offset), falling back to the inner button where `:has()` is unsupported.
 - **Internal Padding:** `1.5rem` header (`1.25rem` below `40rem`); `0.25rem 1.5rem 1.65rem` expanded body separated by a `1px` `Hairline Mist` top rule.
-- **Playground Variant:** Quieter unboxed feel — transparent ground, `1px dashed` `Hairline Slate` border, no elevation shadow, uppercase `0.7rem` kicker.
+- **Playground Variant:** Quieter unboxed feel — transparent ground, `1px dashed` `Hairline Slate` border, no elevation shadow, uppercase `0.75rem` kicker.
 
 ### Navigation (Topbar & Pinned Ridge Axis)
 Dual-stage navigation that hands off seamlessly from the sticky topbar to the pinned hero ridge.
 - **Topbar:** Sticky `Alabaster Paper` (`#fafaf8`), transparent bottom border that earns a `1px` `Hairline Mist` rule once scrolled (`>12px`) while unpinned. Brand in `0.925rem` `Schibsted Grotesk` weight `600`; nav links in `0.85rem` `Slate Muted` with a `1px` left-origin `scaleX` underline on hover and active (`Oceanic Teal`).
-- **Ridge Axis Nav:** Once the hero mark pins, topbar links fade out (`inert`) and uppercase `0.66rem` (`0.11em` tracking) chart-axis labels rise into a `1.9rem` row beneath the ridge, with an `Oceanic Teal` `2px` SVG sector bar under the active stretch.
+- **Ridge Axis Nav:** Once the hero mark pins, topbar links fade out (`inert`) and uppercase `0.75rem` (`0.08em` tracking) chart-axis labels rise into a `2.25rem` row beneath the ridge, with an `Oceanic Teal` `2px` SVG sector bar under the active stretch.
 
 ### Signature Component: Hero Mark & Section Marks
 Pure-function geometric SVG vocabulary that ties the page to information visualization and cycling.

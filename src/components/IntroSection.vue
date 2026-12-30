@@ -4,7 +4,7 @@ import ContactLinks from "./ContactLinks.vue";
 </script>
 
 <template>
-	<section id="about" class="section section--intro">
+	<section id="about" aria-label="About" class="section section--intro">
 		<div class="identity">
 			<div class="headline" v-reveal>
 				<h1 class="name">{{ profile.name }}</h1>
@@ -20,11 +20,11 @@ import ContactLinks from "./ContactLinks.vue";
 				The icons above carry no visible text, so on paper the contact
 				details are spelled out instead.
 			-->
-			<p class="print-only print-contact">
-				<span v-for="link in profile.contact" :key="link.href">{{
+			<ul class="print-only print-contact">
+				<li v-for="link in profile.contact" :key="link.href">{{
 					link.href.replace(/^(mailto:|https:\/\/(www\.)?)/, "").replace(/\/$/, "")
-				}}</span>
-			</p>
+				}}</li>
+			</ul>
 
 			<p class="positioning" v-reveal="40">{{ profile.positioning }}</p>
 
@@ -109,6 +109,7 @@ import ContactLinks from "./ContactLinks.vue";
 }
 
 .print-contact {
+	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem 0.6rem;
@@ -117,7 +118,7 @@ import ContactLinks from "./ContactLinks.vue";
 	color: var(--text);
 }
 
-.print-contact span + span::before {
+.print-contact li + li::before {
 	content: "·";
 	margin-right: 0.6rem;
 	color: var(--faint);
