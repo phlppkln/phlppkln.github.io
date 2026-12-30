@@ -3,3 +3,9 @@ dist
 dist-ssr
 .DS_Store
 *.log
+
+# Local notes, tool settings and secrets: never publish
+.claude/
+CLAUDE.local.md
+.mcp.json
+.env*
