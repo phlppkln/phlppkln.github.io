@@ -5,7 +5,7 @@ export const profile = {
 	location: "Vienna, Austria",
 	/** Core positioning statement shown as the intro lead. */
 	positioning:
-		"I design and build interfaces that are honest about what the data, or the machine, can and cannot tell you, to help you make informed decisions.",
+		"I design and build interfaces that are honest about what the data, or the machine, can and cannot tell you.",
 	focus: [
 		"Frontend Engineering",
 		"Human-Computer Interaction",
@@ -13,9 +13,9 @@ export const profile = {
 		"UI/UX Design",
 	],
 	about: [
-		"With a background in Human-Computer Interaction, I currently build the React frontend for a cybersecurity SaaS platform at condignum in Vienna. Previously, I developed an interactive Online Self Assessment at TU Wien from initial proof of concept to a mandatory part of the informatics admission process.",
+		"I build the React frontend of a cybersecurity SaaS platform at condignum in Vienna. My background is in Human-Computer Interaction, with a focus on making complex data understandable. Before that, I took an Online Self Assessment at TU Wien from proof of concept to a mandatory part of informatics admission.",
 		"I completed my Master's in Media and Human-Centered Computing at TU Wien, where my thesis on collaborative interactive articles on an infinite canvas received the Different Brilliant award at IConCMT 2023. During my studies, I focused on web-based experiences for knowledge creation and insight generation. My work combines frontend engineering, UI/UX design, information visualization, and human-computer interaction.",
-		"Outside of technology, I enjoy grabbing my camera and exploring less-traveled paths by bike, or working on my bikes. Alongside my education, I worked in agriculture and earned diplomas in agriculture and viticulture.",
+		"Outside of work, I'm usually exploring less-traveled paths by bike with my camera, or slowly learning every one of the bicycle's thousands of standardized parts. Alongside my studies, I also worked in agriculture and earned diplomas in agriculture and viticulture.",
 	],
 	contact: [
 		{

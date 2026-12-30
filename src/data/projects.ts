@@ -57,7 +57,7 @@ export const projects: Project[] = [
 		title: "Security Management Platform",
 		subtitle:
 			"Frontend development, modernization, and design consistency for a cybersecurity SaaS platform",
-		org: "condignum GmbH · Frontend Engineer",
+		org: "condignum GmbH · Frontend Web Developer",
 		period: "2024 – present",
 		summary:
 			"React frontend for a cybersecurity SaaS platform that helps organizations manage security data. I develop customer-facing features, modernize legacy code and libraries, maintain consistent design patterns, and integrate AI into our prototyping and development workflow.",
