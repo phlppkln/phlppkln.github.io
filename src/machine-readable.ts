@@ -12,6 +12,13 @@ import { projects } from "./data/projects";
 import { skills } from "./data/skills";
 import { timeline, timelineCategories } from "./data/timeline";
 
+/**
+ * Compile-time guard: call it with the rest of a destructured entry. A field
+ * added to src/data/ but not handled here is then a type error, so it is either
+ * output or left out on purpose.
+ */
+function allHandled(_rest: Record<string, never>) {}
+
 const SITE = "https://phlppkln.github.io/";
 
 /** Upper limit for a collapsed card's summary; see "Writing" in DESIGN.md. */
@@ -56,17 +63,20 @@ const bullets = (items: string[]) => items.map((item) => `- ${item}`).join("\n")
 
 /** The whole page as Markdown, collapsed content included. Served as /llms.txt. */
 export function llmsTxt(): string {
+	const { name, role, location, positioning, focus, about, contact, cv, ...profileRest } = profile;
+	allHandled(profileRest);
+
 	const blocks: string[] = [
-		`# ${profile.name}`,
-		`> ${profile.role}, ${profile.location}. ${profile.positioning}`,
+		`# ${name}`,
+		`> ${role}, ${location}. ${positioning}`,
 		`Text version of ${SITE}, generated from the same content as the page.`,
 		"## About",
-		...profile.about,
-		`Focus: ${profile.focus.join(", ")}`,
+		...about,
+		`Focus: ${focus.join(", ")}`,
 		"## Contact",
 		bullets([
-			...profile.contact.map((link) => `${link.kind}: ${link.href.replace("mailto:", "")}`),
-			`CV (PDF): ${new URL(profile.cv.href, SITE).href}`,
+			...contact.map((link) => `${link.kind}: ${link.href.replace("mailto:", "")}`),
+			`CV (PDF): ${new URL(cv.href, SITE).href}`,
 		]),
 		"## Skills",
 		bullets(skills.map((group) => `${group.label}: ${group.items.join(", ")}`)),
@@ -80,37 +90,51 @@ export function llmsTxt(): string {
 			blocks.push(
 				`### ${label}`,
 				bullets(
-					entries.map((entry) =>
-						[`${entry.date}: ${entry.text}`, entry.kind, entry.subtitle]
-							.filter(Boolean)
-							.join(" | "),
-					),
+					entries.map(({ date, text, kind, subtitle, category: _tab, ...entryRest }) => {
+						allHandled(entryRest);
+						return [`${date}: ${text}`, kind, subtitle].filter(Boolean).join(" | ");
+					}),
 				),
 			);
 		}
 	}
 
 	blocks.push("## Projects");
-	for (const { id, title, subtitle, org, period, summary, tags, details } of projects) {
+	for (const { id, title, subtitle, org, period, summary, tags, details, ...projectRest } of projects) {
+		const {
+			context,
+			contribution,
+			outcome,
+			reflection,
+			researchStack,
+			designStack,
+			techStack,
+			images,
+			links,
+			note,
+			...detailsRest
+		} = details;
+		allHandled(projectRest);
+		allHandled(detailsRest);
 		blocks.push(
 			`### ${title}`,
 			subtitle,
 			bullets([`Where: ${org}`, `When: ${period}`, `Topics: ${tags.join(", ")}`, `Link: ${SITE}#${id}`]),
 			summary,
 			"#### Context",
-			details.context,
+			context,
 			"#### What I did",
-			bullets(details.contribution),
+			bullets(contribution),
 			"#### Outcome",
-			details.outcome,
+			outcome,
 		);
-		if (details.reflection) {
-			blocks.push("#### What I'd do differently", details.reflection);
+		if (reflection) {
+			blocks.push("#### What I'd do differently", reflection);
 		}
 		const stacks = [
-			["Research", details.researchStack],
-			["Design", details.designStack],
-			["Tech", details.techStack],
+			["Research", researchStack],
+			["Design", designStack],
+			["Tech", techStack],
 		] as const;
 		blocks.push(
 			"#### Methods and tools",
@@ -120,27 +144,28 @@ export function llmsTxt(): string {
 				),
 			),
 		);
-		if (details.images?.length) {
+		if (images?.length) {
 			blocks.push(
 				"#### Figures",
-				bullets(details.images.map((image) => `${image.alt} ${SITE}${image.src}`)),
+				bullets(images.map((image) => `${image.alt} ${SITE}${image.src}`)),
 			);
 		}
-		if (details.links.length) {
+		if (links.length) {
 			blocks.push(
 				"#### Links",
-				bullets(details.links.map((link) => `[${link.label}](${link.href})`)),
+				bullets(links.map((link) => `[${link.label}](${link.href})`)),
 			);
 		}
-		if (details.note) blocks.push(`Note: ${details.note}`);
+		if (note) blocks.push(`Note: ${note}`);
 	}
 
 	blocks.push("## Playground", playgroundIntro);
-	for (const item of playground) {
+	for (const { id: _id, title, description, tags, href, ...itemRest } of playground) {
+		allHandled(itemRest);
 		blocks.push(
-			`### ${item.title}`,
-			item.description,
-			bullets([`Topics: ${item.tags.join(", ")}`, `Link: ${item.href}`]),
+			`### ${title}`,
+			description,
+			bullets([`Topics: ${tags.join(", ")}`, `Link: ${href}`]),
 		);
 	}
 

@@ -18,19 +18,19 @@ A one-page personal portfolio at https://phlppkln.github.io/. The first viewport
 
 ## Positioning
 
-"I design and build interfaces that are honest about what the data, or the machine, can and cannot tell you."
+`profile.positioning` in `src/data/profile.ts` is the only source of the positioning line.
 
 ## Capabilities and Constraints
 
-- One page: Intro, Skills, Timeline, Projects and a Playground card for unfinished projects. No subpages.
-- Project cards are collapsed by default and expand in place.
+- One page, no subpages.
+- Details open in place and start collapsed, so the page can be scanned first.
 - Printing or saving as PDF produces the complete page, always in the light theme.
-- Light and dark themes follow the system setting, with a manual toggle.
+- The theme follows the system setting. The toggle only overrides it for the current visit.
 - All copy lives in `src/data/`, never inline in components.
 
 ## Brand Commitments
 
-- Name: Philipp Klein. Location: Vienna, Austria.
+- Name, role and location come from `src/data/profile.ts`.
 - Voice: natural, professional first person, no em dashes.
 - Visual design: see `DESIGN.md`.
 

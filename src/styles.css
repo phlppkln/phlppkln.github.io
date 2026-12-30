@@ -11,7 +11,7 @@
 	--surface: #ffffff;
 	--surface-sunken: #eff2f5;
 
-	/* Ink (all pairs verified >= 5.4:1 WCAG AA on paper & surface) */
+	/* Ink. scripts/check-docs.mjs checks each one on each ground for WCAG AA. */
 	--text: #18222c;
 	--muted: #4a5868;
 	--faint: #5a6878;
@@ -66,8 +66,8 @@
 }
 
 /*
- * Dark theme: calm twilight slate ground, soft off-white ink, and lifted
- * seafoam-teal and warm coral accents (all text pairs >= 6.3:1 WCAG AA).
+ * Dark theme. Written out twice, for the toggle and for the system setting;
+ * scripts/check-docs.mjs keeps the two identical.
  * Follows the OS unless overridden with the topbar toggle (`data-theme` on
  * <html>, see useTheme.ts). Screen-only, so print always uses light ink.
  */

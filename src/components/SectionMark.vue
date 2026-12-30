@@ -2,7 +2,7 @@
 /**
  * Small decorative glyph shown beside a section heading.
  *
- * All four are drawn from the hero mark's vocabulary — hairline strokes, a
+ * They are drawn from the hero mark's vocabulary — hairline strokes, a
  * baseline, one note in the accent — so the page reads as one system. They
  * are sized for 18px, which is why each is only three or four elements:
  * anything busier turns to mush at that scale.
@@ -19,7 +19,7 @@ defineProps<{ variant: "ring" | "reeds" | "track" | "stack" }>();
 		aria-hidden="true"
 		focusable="false"
 	>
-		<!-- About — a single ring, the hero's core motif -->
+		<!-- A single ring, the hero's core motif -->
 		<template v-if="variant === 'ring'">
 			<circle cx="8.2" cy="9.8" r="5.4" />
 			<circle class="accent" cx="13.9" cy="4.4" r="1.2" />
