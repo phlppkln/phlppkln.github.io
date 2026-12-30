@@ -16,7 +16,7 @@
 	"devDependencies": {
 		"@vitejs/plugin-vue": "^6.1.2",
 		"impeccable": "^4.13.22",
-		"typescript": "^5.9.3",
+		"typescript": "^6.0.3",
 		"vite": "^8.4.6",
 		"vue-tsc": "^3.4.5"
 	}
