@@ -14,7 +14,8 @@ function imagesAfter(section?: ProjectImage["after"]) {
 </script>
 
 <template>
-	<article class="card" :class="{ 'card--open': expanded }">
+	<article :id="project.id" class="card" :class="{ 'card--open': expanded }">
+		<!-- The article id makes the project linkable, e.g. /#osa (see ProjectsSection) -->
 		<!--
 			The disclosure button lives inside the heading so its accessible name
 			is the project title (WCAG 2.5.3 / 4.1.2), while org, subtitle,
@@ -24,7 +25,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 		<div class="card-head">
 			<div class="meta">
 				<span>{{ project.org }}</span>
-				<span v-if="project.period" class="meta-sep" aria-hidden="true">·</span>
+				<span v-if="project.period" class="meta-sep" aria-hidden="true"> · </span>
 				<span v-if="project.period">{{ project.period }}</span>
 				<span class="chevron" aria-hidden="true"></span>
 			</div>

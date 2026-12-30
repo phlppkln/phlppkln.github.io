@@ -41,10 +41,10 @@ function onKeydown(event: KeyboardEvent, index: number) {
 </script>
 
 <template>
-	<section v-if="timeline.length" id="timeline" class="section">
-		<h2><SectionMark variant="track" />Timeline</h2>
+	<section v-if="timeline.length" id="timeline" aria-labelledby="timeline-heading" class="section">
+		<h2 id="timeline-heading"><SectionMark variant="track" />Timeline</h2>
 
-		<div class="tabs" role="tablist" aria-label="Timeline registers">
+		<div class="tabs" role="tablist" aria-label="Timeline categories">
 			<button
 				v-for="(category, index) in timelineCategories"
 				:id="`tab-${category.id}`"
@@ -89,12 +89,13 @@ function onKeydown(event: KeyboardEvent, index: number) {
 					:key="entry.date + entry.text"
 					v-reveal="index * 55"
 				>
-					<span class="date">{{ entry.date }}</span>
-					<span class="text">
+					<!-- Blocks, not spans, so date and text stay apart as plain text -->
+					<div class="date">{{ entry.date }}</div>
+					<div class="text">
 						{{ entry.text }}
 						<span v-if="entry.kind" class="kind">{{ entry.kind }}</span>
 						<span v-if="entry.subtitle" class="subtitle">{{ entry.subtitle }}</span>
-					</span>
+					</div>
 				</li>
 			</ol>
 
@@ -208,7 +209,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 	border-radius: var(--radius-pill);
 	background: var(--surface-sunken);
 	font-family: var(--font-heading);
-	font-size: 0.72rem;
+	font-size: 0.75rem;
 	font-weight: 500;
 	color: var(--muted);
 	white-space: nowrap;

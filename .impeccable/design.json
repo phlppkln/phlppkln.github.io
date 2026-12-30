@@ -502,54 +502,61 @@
   ],
   "narrative": {
     "northStar": "Warm Nordic Daylight",
-    "overview": "Warm Nordic Daylight pairs a clean alabaster ground with crisp white surfaces, deep slate ink, and a single oceanic teal accent. The tone is calm, exact, and quietly playful: chart-like hairlines, disciplined spacing, and typographic restraint carry the work, while a single figurative wink — the cyclist riding the scroll-driven hero ridge — gives the page its human pulse. In dark mode, the palette shifts to a calm twilight slate without losing contrast or warmth, and print always resolves back to pure white paper with light-theme ink.\n\nEverything on the surface is refined and restrained. Quiet surfaces, hairline ticks, soft pills, and interaction-driven motion keep the interface out of the way of the evidence. Heavy borders, loud saturated fills, and noisy visual chrome are explicitly rejected; Warm Coral is never allowed to spill out of the hero mark into general UI controls.",
+    "overview": "The page is calm, exact and quietly playful. Hairlines, disciplined spacing and restrained type keep the interface out of the way of the work, and one figurative wink, the cyclist on the hero ridge, gives the page its human pulse.",
     "keyCharacteristics": [
-      "Clean warm-alabaster paper (#fafaf8) paired with crisp white cards (#ffffff) and sunken mist tracks (#eff2f5)",
-      "Single functional accent in Oceanic Teal (#0c726c), with Warm Coral (#c95438) strictly reserved for the hero mark disc and cyclist",
-      "Chart-inspired hairline geometry: 1px structural rules, 18×18 section marks, and a pure-function scroll-driven SVG stage profile",
-      "Flat at rest, lifted on state: hairline borders separate surfaces while whisper-soft shadows respond only to hover, activation, or pinning",
-      "Print-first discipline: all ink pairs meet WCAG 2.2 AA (≥5.4:1 light, ≥6.3:1 dark) and print resolves to light ink with every disclosure open"
+      "One functional accent; a second, warm color exists only in the hero mark",
+      "Geometry borrowed from charts: hairlines, axis labels, small geometric marks",
+      "Flat at rest, lifted on interaction",
+      "Paper is a real output: print is complete and always light"
     ],
     "rules": [
       {
         "name": "The Coral Quarantine Rule",
-        "body": "Warm Coral (#c95438 / #e8846b) belongs solely to the hero mark's disc and cyclist. Every other accent touch on the page uses Oceanic Teal (#0c726c / #4ec4b8).",
+        "body": "Warm Coral belongs only to the hero mark. If it also marked buttons or links, it would stop being the page's one focal point. Everything interactive uses Oceanic Teal.",
         "section": "colors"
       },
       {
         "name": "The Contrast Floor Rule",
-        "body": "Every ink-on-surface pair must maintain WCAG 2.2 AA contrast (currently ≥5.4:1 in light mode and ≥6.3:1 in dark mode), and print media always forces light ink on #ffffff paper regardless of the active screen theme.",
+        "body": "Every text color must reach WCAG 2.2 AA on every ground, in both themes. The build measures the pairs.",
         "section": "colors"
       },
       {
         "name": "The Calm Sentence-Case Rule",
-        "body": "Card subheadings, tabs, pills, and metadata use sentence case rather than shouting all-caps. Uppercase tracking (0.11em) is reserved for chart-axis labels under the pinned hero ridge and the quiet playground kicker.",
+        "body": "Labels use sentence case. Uppercase is reserved for the axis labels under the pinned ridge, which quote a chart, and for the Playground kicker.",
         "section": "typography"
       },
       {
         "name": "The Reading Measure Rule",
-        "body": "Prose never spans the full column unchecked: intro paragraphs cap at 64ch, card summaries at 66ch, and expanded project body copy and captions at 70ch.",
+        "body": "Prose never spans the full column. Cap its line length in `ch`, so that it follows the font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Unstyled Test",
+        "body": "Read the page as plain text. If the order, priority or meaning is lost, only the styling was carrying it. Fix the markup or the wording.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Second Version Rule",
+        "body": "Text for machines is generated from `src/data/` and never says more than the page does.",
         "section": "typography"
       },
       {
         "name": "The Flat-By-Default Rule",
-        "body": "Surfaces rely on 1px hairlines and tonal stepping at rest. Shadows remain near-invisible until interaction, activation, or scroll pinning gives them a job to do.",
+        "body": "Hairlines and small steps in tone separate surfaces at rest. A shadow means something: hovered, open, selected or pinned.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do use Alabaster Paper (#fafaf8) for the page ground and Crisp Surface (#ffffff) for cards so tonal separation stays airy and calm.",
-      "Do keep all interactive accents in Oceanic Teal (#0c726c light / #4ec4b8 dark) and verify WCAG 2.2 AA contrast on every new text or icon pair.",
-      "Do constrain prose line lengths (64ch–70ch) and use 1px hairline ticks or rules instead of heavy bullets or boxed grids.",
-      "Do drive disclosures via grid-template-rows: 0fr → 1fr (or equivalent DOM-preserving patterns) so Print → Save as PDF always prints expanded content.",
-      "Do use the shared motion tokens (cubic-bezier(0.22, 0.61, 0.24, 1) at 160ms, 260ms, or 520ms) and honor prefers-reduced-motion: reduce."
+      "Do use the tokens instead of literal values.",
+      "Do hide collapsed content with CSS and keep it in the DOM, so that printing stays complete.",
+      "Do keep a visible focus indicator on every control, also where a parent draws it.",
+      "Do separate neighbouring values in the markup, not only with a CSS gap."
     ],
     "donts": [
-      "Don't use Warm Coral (#c95438 / #e8846b) outside the hero mark's disc and cyclist; it is never a general UI accent.",
-      "Don't add heavy borders, loud saturated fills, or noisy visual chrome to cards, pills, or section dividers.",
-      "Don't lift cards with heavy drop shadows at rest; keep surfaces flat at rest and reserve shadow lift for hover, active, or pinned states.",
-      "Don't introduce dark backgrounds into @media print; print always resolves to light-theme ink on #ffffff paper.",
-      "Don't add decorative or timer-based looping animations; motion must respond to scroll position or user interaction."
+      "Don't use Warm Coral outside the hero mark.",
+      "Don't add heavy borders, saturated fills or resting drop shadows.",
+      "Don't add looping or timer-based decoration.",
+      "Don't let the dark theme reach print."
     ]
   }
 }

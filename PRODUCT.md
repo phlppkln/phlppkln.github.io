@@ -10,25 +10,27 @@ web
 
 People who want to get to know Philipp Klein's work: hiring teams, collaborators, and other engineers and designers. They read on desktop or phone, scan first, then open the project cards that interest them. Some print the page or save it as a PDF.
 
+Some readers send software first: search engines, AI assistants and agents that summarize the page or answer questions about it. They should reach the same facts as someone reading the page.
+
 ## Product Purpose
 
 A one-page personal portfolio at https://phlppkln.github.io/. The first viewport says who Philipp is, what he does and how to contact him. The project details show his work in research, design, engineering and information visualization without leaving the page.
 
 ## Positioning
 
-"I design and build interfaces that are honest about what the data, or the machine, can and cannot tell you."
+`profile.positioning` in `src/data/profile.ts` is the only source of the positioning line.
 
 ## Capabilities and Constraints
 
-- One page: Intro, Skills, Timeline, Projects and a Playground card for unfinished projects. No subpages.
-- Project cards are collapsed by default and expand in place.
+- One page, no subpages.
+- Details open in place and start collapsed, so the page can be scanned first.
 - Printing or saving as PDF produces the complete page, always in the light theme.
-- Light and dark themes follow the system setting, with a manual toggle.
+- The theme follows the system setting. The toggle only overrides it for the current visit.
 - All copy lives in `src/data/`, never inline in components.
 
 ## Brand Commitments
 
-- Name: Philipp Klein. Location: Vienna, Austria.
+- Name, role and location come from `src/data/profile.ts`.
 - Voice: natural, professional first person, no em dashes.
 - Visual design: see `DESIGN.md`.
 
@@ -39,6 +41,7 @@ A one-page personal portfolio at https://phlppkln.github.io/. The first viewport
 3. **Judgement before syntax.** Research and design thinking lead; the stack stays easy to find.
 4. **Paper is a first-class output.** What is on screen survives printing.
 5. **Real work over decoration.** Show actual screenshots, diagrams and demos.
+6. **One source, many readers.** The page, the printout and the machine-readable versions say the same thing.
 
 ## Accessibility & Inclusion
 

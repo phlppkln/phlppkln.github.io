@@ -4,8 +4,8 @@ import { skills } from "../data/skills";
 </script>
 
 <template>
-	<section id="skills" class="section">
-		<h2><SectionMark variant="reeds" />Skills</h2>
+	<section id="skills" aria-labelledby="skills-heading" class="section">
+		<h2 id="skills-heading"><SectionMark variant="reeds" />Skills</h2>
 
 		<div class="groups">
 			<section

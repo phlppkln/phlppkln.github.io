@@ -1,3 +1,6 @@
+/** Adding a kind here makes ContactLinks.vue ask for its icon. */
+export type ContactKind = "Email" | "LinkedIn" | "GitHub";
+
 export const profile = {
 	name: "Philipp Klein",
 	role: "Frontend & Design Engineer",
@@ -17,7 +20,7 @@ export const profile = {
 		"I completed my Master's in Media and Human-Centered Computing at TU Wien, where my thesis on collaborative interactive articles on an infinite canvas received the Different Brilliant award at IConCMT 2023. During my studies, I focused on web-based experiences for knowledge creation and insight generation. My work combines frontend engineering, UI/UX design, information visualization, and human-computer interaction.",
 		"Outside of work, I'm usually exploring less-traveled paths by bike with my camera, or slowly learning every one of the bicycle's thousands of standardized parts. Alongside my studies, I also worked in agriculture and earned diplomas in agriculture and viticulture.",
 	],
-	contact: [
+	contact: <{ kind: ContactKind; href: string }[]>[
 		{
 			kind: "Email",
 			href: "mailto:klein.philipp@posteo.at",

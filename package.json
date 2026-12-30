@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "vue-tsc --noEmit && vite build && vite build --ssr src/entry-server.ts --outDir dist-ssr && node scripts/prerender.mjs",
+		"build": "vue-tsc --noEmit && node scripts/check-docs.mjs && vite build && vite build --ssr src/entry-server.ts --outDir dist-ssr && node scripts/prerender.mjs",
 		"preview": "vite preview",
 		"typecheck": "vue-tsc --noEmit",
 		"design:check": "impeccable detect dist/index.html src"

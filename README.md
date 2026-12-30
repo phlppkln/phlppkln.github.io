@@ -1,53 +1,84 @@
-# home
+# phlppkln.github.io
 
-A minimal one-page portfolio for job applications — dense, scannable, and quick to share.
-Vanilla Vue 3 + TypeScript on Vite. No UI framework, no CSS framework, no animation
-libraries: `vue`, `vite`, `@vitejs/plugin-vue`, `typescript`, `vue-tsc`.
+Personal portfolio of Philipp Klein, Frontend & Design Engineer in Vienna.
 
-## Commands
+**Live: [phlppkln.github.io](https://phlppkln.github.io/)**
+
+A single page, built to be scanned in seconds and read in depth where it matters, by people
+and by the AI tools they use. Project cards expand in place, light and dark themes follow
+the system setting, and printing the page produces a complete document.
+
+Built with Vue, TypeScript and Vite, deliberately without a UI framework, CSS framework or
+animation library.
+
+## Development
+
+The Node and pnpm versions used for deployment are in
+[deploy.yml](.github/workflows/deploy.yml).
 
 ```bash
 pnpm install
-pnpm dev        # dev server
-pnpm build      # type-check + production build to dist/
-pnpm preview    # serve the production build
-pnpm typecheck  # vue-tsc only
+pnpm dev           # dev server
+pnpm build         # check types, docs and content, then build to dist/
+pnpm preview       # serve the production build
+pnpm typecheck     # vue-tsc only
+pnpm design:check  # Impeccable design check, run after pnpm build
 ```
 
-`dist/` is a plain static folder — host it anywhere (Vercel, Netlify, GitHub Pages, any
-web server).
-
-## Page structure
-
-1. **Intro** — name, role, one-paragraph pitch, contact links, skill strip
-2. **About** — three condensed paragraphs
-3. **Timeline** — career, education and personal milestones (currently empty)
-4. **Projects** — expandable cards, collapsed by default
+`pnpm build` also renders the app to HTML and writes it into `dist/index.html`
+(`scripts/prerender.mjs`), so the content is there before JavaScript loads. Components
+therefore have to render without browser APIs: keep `window` and `document` inside
+`onMounted` or event handlers.
 
 ## Editing content
 
-All text lives in `src/data/`, separated from the components:
+Page copy lives in `src/data/`, separate from the components:
 
-| File                   | Contains                                                     |
-| ---------------------- | ------------------------------------------------------------ |
-| `src/data/profile.ts`  | name, role, pitch, about paragraphs, skills, contact links   |
-| `src/data/timeline.ts` | timeline entries (one line each)                             |
-| `src/data/projects.ts` | project cards: summary shown collapsed, details when expanded |
+| File                     | For                             |
+| ------------------------ | ------------------------------- |
+| `src/data/profile.ts`    | introduction, contact and CV    |
+| `src/data/skills.ts`     | skills, in a deliberate order   |
+| `src/data/timeline.ts`   | career, education and personal  |
+| `src/data/projects.ts`   | project cards                   |
+| `src/data/playground.ts` | unfinished side projects        |
 
-The CV behind the "Download CV" link is `public/data/Philipp_Klein_CV.pdf`. To update it,
-replace that file and keep the name.
+The types in each file explain their fields.
 
-The timeline section is **hidden while `timeline` is empty**, so the page stays
-shareable until the entries are filled in. `src/data/timeline.ts` contains the entry
-shape plus commented-out examples (MSc, BSc, jobs, cycling trip, certificates) — fill in
-the dates and the section appears, along with its nav link.
+- **CV:** replace `public/data/Philipp_Klein_CV.pdf` and keep the file name.
+- **Project images:** put them in `public/img/projects/<project>/` and reference them in
+  `projects.ts` with alt text and pixel dimensions.
+- **Empty sections:** the timeline and its nav link are hidden while `timeline` is empty. A
+  project's reflection is hidden until it is written.
+- **Page title and link previews:** these are in `index.html`. The build fails if the name,
+  role or positioning there no longer matches `profile.ts`.
+- **Links to a project:** `/#<project id>`, for example
+  [/#osa](https://phlppkln.github.io/#osa), opens that card.
 
-## Styling
+## One source, several readers
 
-One stylesheet with design tokens: `src/styles.css` (colors, radius, page width, fonts).
-Component-specific styles live in the `<style scoped>` block of each component.
-Colors and fonts match the main portfolio (primary `#0a6b64`, accent `#c4443e`,
-Space Grotesk + Lato).
+All of these are built from `src/data/`, so they say the same thing:
 
-A print stylesheet forces all project cards open and hides the nav, so
-"Print → Save as PDF" produces a complete one-page-style document for applications.
+| Reader                       | Gets                                                       |
+| ---------------------------- | ---------------------------------------------------------- |
+| People                       | the page, its two themes and a complete printout           |
+| Assistive technology         | landmarks, headings, labelled controls and alt text        |
+| Search engines and AI tools  | pre-rendered HTML, JSON-LD and a text version, `/llms.txt` |
+
+`src/machine-readable.ts` generates the JSON-LD and the text version. Coding agents start at
+[AGENTS.md](AGENTS.md).
+
+Descriptions go stale, so the docs here stick to intent and constraints, and the build checks
+the facts they do state: file names, commands, design tokens and text contrast.
+
+## Design
+
+Design tokens are in `src/styles.css`, component styles in each component. [DESIGN.md](DESIGN.md)
+explains the visual and writing rules, [PRODUCT.md](PRODUCT.md) the purpose of the page.
+
+When changing how cards or tabs open and close, check the print preview: collapsed content
+stays in the DOM so that it can be printed.
+
+## Deployment
+
+A push to `main` deploys to GitHub Pages. Pull requests run the same build plus the design
+check. Details are in [.github/workflows/](.github/workflows/).

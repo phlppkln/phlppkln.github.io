@@ -11,11 +11,11 @@ const expanded = ref(false);
 		kept in the DOM for print), but a quieter surface: these are
 		unfinished side projects, not case studies.
 	-->
-	<article class="playground" :class="{ 'playground--open': expanded }">
+	<article id="playground" class="playground" :class="{ 'playground--open': expanded }">
 		<div class="playground-head">
 			<div class="meta">
 				<span>Work in progress</span>
-				<span class="meta-sep" aria-hidden="true">·</span>
+				<span class="meta-sep" aria-hidden="true"> · </span>
 				<span>{{ playground.length }} {{ playground.length === 1 ? "project" : "projects" }}</span>
 				<span class="chevron" aria-hidden="true"></span>
 			</div>
@@ -47,9 +47,9 @@ const expanded = ref(false);
 							{{ item.title }}
 						</a>
 						<p>{{ item.description }}</p>
-						<span class="tags">
-							<span v-for="tag in item.tags" :key="tag" class="tag">{{ tag }}</span>
-						</span>
+						<ul class="tags" aria-label="Topics">
+							<li v-for="tag in item.tags" :key="tag" class="tag">{{ tag }}</li>
+						</ul>
 					</li>
 				</ul>
 			</div>
@@ -100,7 +100,7 @@ const expanded = ref(false);
 	gap: 0.5rem;
 	width: 100%;
 	font-family: var(--font-heading);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: 0.11em;
@@ -225,6 +225,7 @@ const expanded = ref(false);
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.3rem;
+	list-style: none;
 }
 
 .tag {
