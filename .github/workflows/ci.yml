@@ -1,4 +1,4 @@
-name: PR build check
+name: PR checks
 
 on:
   pull_request:
@@ -34,3 +34,27 @@ jobs:
 
       # Includes the type check (vue-tsc).
       - run: pnpm build
+
+  design:
+    name: Impeccable design check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The detector needs the built page: element rules don't run on .vue files.
+      - run: pnpm build
+
+      # Fails on anti-patterns. Advisory notes are listed but don't fail.
+      - run: pnpm design:check

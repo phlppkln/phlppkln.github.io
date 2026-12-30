@@ -2,7 +2,7 @@
 
 ## Commands
 
-Standard pnpm scripts (see `package.json`). No test suite or lint script exists. `dist/` is a plain static folder deployable anywhere; this repo specifically deploys to GitHub Pages via `.github/workflows/deploy.yml` (build → `actions/upload-pages-artifact` → `actions/deploy-pages`), as a user site at the root (https://phlppkln.github.io/), so `vite.config.ts` sets `base: "/"`.
+Standard pnpm scripts (see `package.json`). No test suite or lint script exists. `pnpm design:check` (after `pnpm build`) runs the Impeccable anti-pattern detector; `.github/workflows/ci.yml` runs it on every PR into `main`. `dist/` is a plain static folder deployable anywhere; this repo specifically deploys to GitHub Pages via `.github/workflows/deploy.yml` (build → `actions/upload-pages-artifact` → `actions/deploy-pages`), as a user site at the root (https://phlppkln.github.io/), so `vite.config.ts` sets `base: "/"`.
 
 ## Architecture
 
@@ -20,7 +20,7 @@ Minimal one-page portfolio: vanilla Vue 3 + TypeScript on Vite, no UI/CSS framew
 
 The Timeline section auto-hides (including its nav link) while `timeline` in `src/data/timeline.ts` is empty — this is intentional so the page stays shareable before entries are filled in. That file has the entry shape and commented-out examples ready to uncomment.
 
-Styling: a single stylesheet with design tokens at `src/styles.css` (colors, radius, page width, fonts); component-specific styles live in each component's `<style scoped>` block. Colors/fonts intentionally match the main `portfolio` project (primary `#0a6b64`, accent `#c4443e`, Space Grotesk + Lato). A print stylesheet forces all project cards open and hides the nav so "Print → Save as PDF" produces a complete document for job applications — keep that behavior in mind when changing card expand/collapse logic.
+Styling: a single stylesheet with design tokens at `src/styles.css` (colors, radius, page width, fonts); component-specific styles live in each component's `<style scoped>` block. Colors intentionally match the main `portfolio` project (primary `#0a6b64`, accent `#c4443e`); fonts are Schibsted Grotesk + Atkinson Hyperlegible Next. A print stylesheet forces all project cards open and hides the nav so "Print → Save as PDF" produces a complete document for job applications — keep that behavior in mind when changing card expand/collapse logic.
 
 ## Working rules
 
