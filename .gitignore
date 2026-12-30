@@ -6,8 +6,6 @@ dist-ssr
 
 # Local notes, tool settings and secrets: never publish
 .claude/
-CLAUDE.md
 CLAUDE.local.md
 .mcp.json
-/PRODUCT.md
 .env*
