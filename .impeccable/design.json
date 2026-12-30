@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T23:33:00+01:00",
+  "title": "Design System: Philipp Klein Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "oceanic-teal": {
+        "role": "primary",
+        "displayName": "Oceanic Teal",
+        "canonical": "#0c726c",
+        "tonalRamp": [
+          "oklch(18% 0.04 185)",
+          "oklch(28% 0.06 185)",
+          "oklch(38% 0.075 185)",
+          "oklch(48% 0.085 185)",
+          "oklch(60% 0.085 185)",
+          "oklch(74% 0.07 185)",
+          "oklch(86% 0.04 185)",
+          "oklch(95% 0.015 185)"
+        ]
+      },
+      "oceanic-teal-deep": {
+        "role": "primary",
+        "displayName": "Oceanic Teal Deep",
+        "canonical": "#085752",
+        "tonalRamp": [
+          "oklch(15% 0.035 185)",
+          "oklch(24% 0.055 185)",
+          "oklch(34% 0.07 185)",
+          "oklch(44% 0.075 185)",
+          "oklch(56% 0.075 185)",
+          "oklch(70% 0.06 185)",
+          "oklch(84% 0.035 185)",
+          "oklch(94% 0.012 185)"
+        ]
+      },
+      "oceanic-teal-soft": {
+        "role": "primary",
+        "displayName": "Oceanic Teal Soft",
+        "canonical": "rgb(12 114 108 / 0.08)",
+        "tonalRamp": [
+          "oklch(18% 0.02 185)",
+          "oklch(30% 0.025 185)",
+          "oklch(44% 0.03 185)",
+          "oklch(58% 0.03 185)",
+          "oklch(72% 0.025 185)",
+          "oklch(84% 0.02 185)",
+          "oklch(92% 0.015 185)",
+          "oklch(97% 0.008 185)"
+        ]
+      },
+      "warm-coral": {
+        "role": "secondary",
+        "displayName": "Warm Coral",
+        "canonical": "#c95438",
+        "tonalRamp": [
+          "oklch(22% 0.06 34)",
+          "oklch(34% 0.1 34)",
+          "oklch(46% 0.135 34)",
+          "oklch(58% 0.155 34)",
+          "oklch(68% 0.14 34)",
+          "oklch(78% 0.1 34)",
+          "oklch(88% 0.055 34)",
+          "oklch(96% 0.02 34)"
+        ]
+      },
+      "alabaster-paper": {
+        "role": "neutral",
+        "displayName": "Alabaster Paper",
+        "canonical": "#fafaf8",
+        "tonalRamp": [
+          "oklch(18% 0.004 100)",
+          "oklch(30% 0.004 100)",
+          "oklch(45% 0.004 100)",
+          "oklch(60% 0.004 100)",
+          "oklch(74% 0.004 100)",
+          "oklch(86% 0.004 100)",
+          "oklch(94% 0.003 100)",
+          "oklch(98.5% 0.003 100)"
+        ]
+      },
+      "crisp-surface": {
+        "role": "neutral",
+        "displayName": "Crisp Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(16% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(44% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "sunken-mist": {
+        "role": "neutral",
+        "displayName": "Sunken Mist",
+        "canonical": "#eff2f5",
+        "tonalRamp": [
+          "oklch(18% 0.01 245)",
+          "oklch(30% 0.012 245)",
+          "oklch(44% 0.014 245)",
+          "oklch(58% 0.014 245)",
+          "oklch(72% 0.012 245)",
+          "oklch(84% 0.01 245)",
+          "oklch(92% 0.008 245)",
+          "oklch(96% 0.006 245)"
+        ]
+      },
+      "deep-slate-ink": {
+        "role": "neutral",
+        "displayName": "Deep Slate Ink",
+        "canonical": "#18222c",
+        "tonalRamp": [
+          "oklch(16% 0.02 245)",
+          "oklch(24% 0.024 245)",
+          "oklch(36% 0.024 245)",
+          "oklch(48% 0.022 245)",
+          "oklch(62% 0.018 245)",
+          "oklch(76% 0.014 245)",
+          "oklch(88% 0.009 245)",
+          "oklch(96% 0.005 245)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#4a5868",
+        "tonalRamp": [
+          "oklch(18% 0.02 245)",
+          "oklch(28% 0.024 245)",
+          "oklch(38% 0.026 245)",
+          "oklch(46% 0.026 245)",
+          "oklch(60% 0.022 245)",
+          "oklch(74% 0.016 245)",
+          "oklch(86% 0.01 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "slate-faint": {
+        "role": "neutral",
+        "displayName": "Slate Faint",
+        "canonical": "#5a6878",
+        "tonalRamp": [
+          "oklch(20% 0.018 245)",
+          "oklch(30% 0.022 245)",
+          "oklch(42% 0.024 245)",
+          "oklch(52% 0.024 245)",
+          "oklch(64% 0.02 245)",
+          "oklch(76% 0.015 245)",
+          "oklch(88% 0.009 245)",
+          "oklch(96% 0.004 245)"
+        ]
+      },
+      "hairline-mist": {
+        "role": "neutral",
+        "displayName": "Hairline Mist",
+        "canonical": "#e5e9ee",
+        "tonalRamp": [
+          "oklch(18% 0.01 245)",
+          "oklch(30% 0.012 245)",
+          "oklch(44% 0.014 245)",
+          "oklch(58% 0.014 245)",
+          "oklch(72% 0.012 245)",
+          "oklch(84% 0.01 245)",
+          "oklch(91% 0.008 245)",
+          "oklch(96% 0.005 245)"
+        ]
+      },
+      "hairline-slate": {
+        "role": "neutral",
+        "displayName": "Hairline Slate",
+        "canonical": "#cfd6df",
+        "tonalRamp": [
+          "oklch(18% 0.012 245)",
+          "oklch(30% 0.015 245)",
+          "oklch(44% 0.017 245)",
+          "oklch(58% 0.017 245)",
+          "oklch(72% 0.015 245)",
+          "oklch(83% 0.012 245)",
+          "oklch(90% 0.009 245)",
+          "oklch(96% 0.005 245)"
+        ]
+      },
+      "seafoam-teal": {
+        "role": "primary",
+        "displayName": "Seafoam Teal (Dark)",
+        "canonical": "#4ec4b8",
+        "tonalRamp": [
+          "oklch(18% 0.04 185)",
+          "oklch(30% 0.065 185)",
+          "oklch(44% 0.085 185)",
+          "oklch(58% 0.1 185)",
+          "oklch(74% 0.105 185)",
+          "oklch(83% 0.08 185)",
+          "oklch(90% 0.045 185)",
+          "oklch(96% 0.018 185)"
+        ]
+      },
+      "seafoam-teal-hover": {
+        "role": "primary",
+        "displayName": "Seafoam Teal Hover (Dark)",
+        "canonical": "#7ad6cc",
+        "tonalRamp": [
+          "oklch(20% 0.035 185)",
+          "oklch(32% 0.06 185)",
+          "oklch(46% 0.075 185)",
+          "oklch(60% 0.085 185)",
+          "oklch(74% 0.085 185)",
+          "oklch(82% 0.075 185)",
+          "oklch(90% 0.04 185)",
+          "oklch(96% 0.015 185)"
+        ]
+      },
+      "seafoam-teal-soft": {
+        "role": "primary",
+        "displayName": "Seafoam Teal Soft (Dark)",
+        "canonical": "rgb(78 196 184 / 0.12)",
+        "tonalRamp": [
+          "oklch(18% 0.02 185)",
+          "oklch(30% 0.025 185)",
+          "oklch(44% 0.03 185)",
+          "oklch(58% 0.03 185)",
+          "oklch(72% 0.025 185)",
+          "oklch(84% 0.02 185)",
+          "oklch(92% 0.015 185)",
+          "oklch(97% 0.008 185)"
+        ]
+      },
+      "warm-coral-twilight": {
+        "role": "secondary",
+        "displayName": "Warm Coral Twilight (Dark)",
+        "canonical": "#e8846b",
+        "tonalRamp": [
+          "oklch(22% 0.055 34)",
+          "oklch(34% 0.09 34)",
+          "oklch(48% 0.12 34)",
+          "oklch(62% 0.13 34)",
+          "oklch(71% 0.125 34)",
+          "oklch(81% 0.09 34)",
+          "oklch(90% 0.05 34)",
+          "oklch(96% 0.02 34)"
+        ]
+      },
+      "twilight-paper": {
+        "role": "neutral",
+        "displayName": "Twilight Paper (Dark)",
+        "canonical": "#11161d",
+        "tonalRamp": [
+          "oklch(14% 0.018 250)",
+          "oklch(22% 0.02 250)",
+          "oklch(34% 0.02 250)",
+          "oklch(48% 0.018 250)",
+          "oklch(62% 0.015 250)",
+          "oklch(76% 0.012 250)",
+          "oklch(88% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "twilight-surface": {
+        "role": "neutral",
+        "displayName": "Twilight Surface (Dark)",
+        "canonical": "#171e27",
+        "tonalRamp": [
+          "oklch(16% 0.02 250)",
+          "oklch(24% 0.022 250)",
+          "oklch(36% 0.022 250)",
+          "oklch(50% 0.02 250)",
+          "oklch(64% 0.016 250)",
+          "oklch(77% 0.012 250)",
+          "oklch(88% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "twilight-sunken": {
+        "role": "neutral",
+        "displayName": "Twilight Sunken (Dark)",
+        "canonical": "#202935",
+        "tonalRamp": [
+          "oklch(18% 0.022 250)",
+          "oklch(28% 0.024 250)",
+          "oklch(40% 0.024 250)",
+          "oklch(54% 0.02 250)",
+          "oklch(66% 0.016 250)",
+          "oklch(78% 0.012 250)",
+          "oklch(89% 0.008 250)",
+          "oklch(96% 0.004 250)"
+        ]
+      },
+      "twilight-ink": {
+        "role": "neutral",
+        "displayName": "Twilight Ink (Dark)",
+        "canonical": "#edf2f7",
+        "tonalRamp": [
+          "oklch(18% 0.012 245)",
+          "oklch(30% 0.014 245)",
+          "oklch(44% 0.015 245)",
+          "oklch(58% 0.015 245)",
+          "oklch(72% 0.013 245)",
+          "oklch(84% 0.01 245)",
+          "oklch(92% 0.008 245)",
+          "oklch(96% 0.006 245)"
+        ]
+      },
+      "twilight-muted": {
+        "role": "neutral",
+        "displayName": "Twilight Muted (Dark)",
+        "canonical": "#9fb0c2",
+        "tonalRamp": [
+          "oklch(20% 0.018 245)",
+          "oklch(32% 0.022 245)",
+          "oklch(46% 0.024 245)",
+          "oklch(60% 0.024 245)",
+          "oklch(74% 0.022 245)",
+          "oklch(83% 0.016 245)",
+          "oklch(90% 0.01 245)",
+          "oklch(96% 0.005 245)"
+        ]
+      },
+      "twilight-faint": {
+        "role": "neutral",
+        "displayName": "Twilight Faint (Dark)",
+        "canonical": "#8fa1b5",
+        "tonalRamp": [
+          "oklch(20% 0.02 245)",
+          "oklch(32% 0.024 245)",
+          "oklch(46% 0.026 245)",
+          "oklch(60% 0.026 245)",
+          "oklch(69% 0.025 245)",
+          "oklch(80% 0.018 245)",
+          "oklch(89% 0.01 245)",
+          "oklch(96% 0.005 245)"
+        ]
+      },
+      "twilight-line": {
+        "role": "neutral",
+        "displayName": "Twilight Line (Dark)",
+        "canonical": "#273240",
+        "tonalRamp": [
+          "oklch(18% 0.022 250)",
+          "oklch(28% 0.025 250)",
+          "oklch(40% 0.025 250)",
+          "oklch(54% 0.022 250)",
+          "oklch(66% 0.018 250)",
+          "oklch(78% 0.013 250)",
+          "oklch(89% 0.008 250)",
+          "oklch(96% 0.004 250)"
+        ]
+      },
+      "twilight-line-strong": {
+        "role": "neutral",
+        "displayName": "Twilight Line Strong (Dark)",
+        "canonical": "#364456",
+        "tonalRamp": [
+          "oklch(20% 0.024 250)",
+          "oklch(32% 0.028 250)",
+          "oklch(44% 0.028 250)",
+          "oklch(56% 0.024 250)",
+          "oklch(68% 0.018 250)",
+          "oklch(80% 0.013 250)",
+          "oklch(89% 0.008 250)",
+          "oklch(96% 0.004 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name (h1), one step above section headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section headings (h2), paired inline with geometric SectionMarks."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card titles and subsection headings (h3)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Narrative prose and case-study details, constrained to 64ch-70ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, dates, pills, tabs, and navigation links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 3px rgb(24 34 44 / 0.03)",
+        "purpose": "Barely perceptible grounding under white project cards at rest."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 2px 6px rgb(24 34 44 / 0.045), 0 10px 24px rgb(24 34 44 / 0.05)",
+        "purpose": "Soft ambient lift when hovering an expandable project card."
+      },
+      {
+        "name": "card-open",
+        "value": "0 2px 8px rgb(24 34 44 / 0.045)",
+        "purpose": "Settled elevation for an expanded project card."
+      },
+      {
+        "name": "tab-active",
+        "value": "0 1px 2px rgb(24 34 44 / 0.08)",
+        "purpose": "Lifts the active segmented pill tab off its sunken track."
+      },
+      {
+        "name": "ridge-pinned",
+        "value": "0 1px 0 rgb(24 34 44 / 0.05), 0 10px 24px -12px rgb(24 34 44 / 0.22)",
+        "purpose": "Scroll-proportional shadow lifting the pinned hero ridge over scrolling content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 0.61, 0.24, 1)",
+        "purpose": "Single shared easing curve used across all transitions and reveals."
+      },
+      {
+        "name": "fast",
+        "value": "160ms",
+        "purpose": "Color, background wash, and icon hover feedback."
+      },
+      {
+        "name": "base",
+        "value": "260ms",
+        "purpose": "Card disclosures, nav underline growth, tab switches, and layout shifts."
+      },
+      {
+        "name": "slow",
+        "value": "520ms",
+        "purpose": "Viewport scroll reveals (v-reveal) and sun/moon theme-icon morphing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "34rem"
+      },
+      {
+        "name": "mobile",
+        "value": "40rem"
+      },
+      {
+        "name": "page-width",
+        "value": "48rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Icon Action Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Circular ghost icon button used for contact links and theme toggle.",
+      "html": "<div class=\"ds-icon-row\"><a class=\"ds-icon-btn\" href=\"#\" aria-label=\"Email\"><svg class=\"ds-icon-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z\"/></svg></a><a class=\"ds-icon-btn\" href=\"#\" aria-label=\"GitHub\"><svg class=\"ds-icon-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg></a></div>",
+      "css": ".ds-icon-row { display: inline-flex; gap: 0.35rem; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--muted, #4a5868); text-decoration: none; transition: color 160ms cubic-bezier(0.22, 0.61, 0.24, 1), background-color 160ms cubic-bezier(0.22, 0.61, 0.24, 1), transform 160ms cubic-bezier(0.22, 0.61, 0.24, 1); } .ds-icon-btn:hover { color: var(--accent, #0c726c); background: var(--accent-soft, rgb(12 114 108 / 0.08)); transform: translateY(-1px); } .ds-icon-btn:active { transform: translateY(0); } .ds-icon-btn:focus-visible { outline: 2px solid var(--accent, #0c726c); outline-offset: 3px; } .ds-icon-svg { width: 1.15rem; height: 1.15rem; fill: currentColor; display: block; }"
+    },
+    {
+      "name": "Focus & Tag Pills",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Soft sunken-mist pills for intro focus areas (hairline bordered) and project tags (borderless).",
+      "html": "<div class=\"ds-pill-row\"><span class=\"ds-pill-focus\">Human-Computer Interaction</span><span class=\"ds-pill-focus\">Information Visualization</span><span class=\"ds-pill-tag\">D3.js</span><span class=\"ds-pill-tag\">Vue.js</span></div>",
+      "css": ".ds-pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; font-family: var(--font-body, Inter, sans-serif); } .ds-pill-focus { padding: 0.28rem 0.72rem; background: var(--surface-sunken, #eff2f5); border: 1px solid var(--line, #e5e9ee); border-radius: var(--radius-pill, 999px); font-size: 0.825rem; font-weight: 500; line-height: 1.4; color: var(--muted, #4a5868); } .ds-pill-tag { padding: 0.2rem 0.65rem; background: var(--surface-sunken, #eff2f5); border-radius: var(--radius-pill, 999px); font-size: 0.76rem; font-weight: 500; line-height: 1.5; color: var(--muted, #4a5868); }"
+    },
+    {
+      "name": "Segmented Pill Tabs",
+      "kind": "nav",
+      "refersTo": "tab-pill-active",
+      "description": "Sunken pill track with a crisp lifted active tab for switching timeline registers.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab--active\" role=\"tab\" aria-selected=\"true\">Career</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Education</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Personal</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: var(--surface-sunken, #eff2f5); border: 1px solid var(--line, #e5e9ee); border-radius: var(--radius-pill, 999px); } .ds-tab { padding: 0.4rem 0.95rem; border: 0; border-radius: var(--radius-pill, 999px); background: transparent; font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 0.85rem; font-weight: 500; letter-spacing: -0.005em; color: var(--muted, #4a5868); cursor: pointer; transition: color 160ms cubic-bezier(0.22, 0.61, 0.24, 1), background-color 160ms cubic-bezier(0.22, 0.61, 0.24, 1), box-shadow 160ms cubic-bezier(0.22, 0.61, 0.24, 1); } .ds-tab:hover { color: var(--text, #18222c); } .ds-tab--active { background: var(--surface, #ffffff); color: var(--text, #18222c); font-weight: 600; box-shadow: 0 1px 2px rgb(var(--shadow-rgb, 24 34 44) / 0.08); } .ds-tab:focus-visible { outline: 2px solid var(--accent, #0c726c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Expandable Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Crisp white card with hairline border, hover lift, left oceanic teal open bar, and scannable metadata.",
+      "html": "<article class=\"ds-card ds-card--open\"><button type=\"button\" class=\"ds-card-head\"><span class=\"ds-card-meta\"><span>TU Wien</span><span class=\"ds-card-sep\">·</span><span>2020 – 2024</span><span class=\"ds-card-chevron\" aria-hidden=\"true\"></span></span><span class=\"ds-card-title\">Online Self Assessment (OSA)</span><span class=\"ds-card-sub\">Interactive study-choice platform for prospective students</span><span class=\"ds-card-tags\"><span class=\"ds-card-tag\">Vue.js</span><span class=\"ds-card-tag\">user study</span><span class=\"ds-card-tag\">data visualization</span></span><span class=\"ds-card-hint\">Hide details</span></button></article>",
+      "css": ".ds-card { position: relative; background: var(--surface, #ffffff); border: 1px solid var(--line, #e5e9ee); border-radius: var(--radius-lg, 0.85rem); box-shadow: 0 1px 3px rgb(var(--shadow-rgb, 24 34 44) / 0.03); transition: border-color 260ms cubic-bezier(0.22, 0.61, 0.24, 1), box-shadow 260ms cubic-bezier(0.22, 0.61, 0.24, 1), transform 260ms cubic-bezier(0.22, 0.61, 0.24, 1); } .ds-card:hover { border-color: var(--line-strong, #cfd6df); box-shadow: 0 2px 6px rgb(var(--shadow-rgb, 24 34 44) / 0.045), 0 10px 24px rgb(var(--shadow-rgb, 24 34 44) / 0.05); transform: translateY(-2px); } .ds-card--open { border-color: var(--line-strong, #cfd6df); box-shadow: 0 2px 8px rgb(var(--shadow-rgb, 24 34 44) / 0.045); } .ds-card--open::before { content: ''; position: absolute; top: 0.75rem; bottom: 0.75rem; left: 0; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent, #0c726c); } .ds-card-head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; width: 100%; padding: 1.5rem; background: none; border: 0; text-align: left; cursor: pointer; font-family: var(--font-body, Inter, sans-serif); color: var(--text, #18222c); } .ds-card-head:focus-visible { outline: 2px solid var(--accent, #0c726c); outline-offset: 3px; border-radius: var(--radius-lg, 0.85rem); } .ds-card-meta { display: flex; align-items: center; gap: 0.45rem; width: 100%; font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; font-weight: 500; color: var(--faint, #5a6878); } .ds-card-sep { color: var(--line-strong, #cfd6df); } .ds-card-chevron { width: 0.5rem; height: 0.5rem; margin-left: auto; border-right: 1.5px solid var(--muted, #4a5868); border-bottom: 1.5px solid var(--muted, #4a5868); transform: rotate(-135deg); } .ds-card-title { font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 1.22rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.018em; } .ds-card:hover .ds-card-title { color: var(--accent, #0c726c); } .ds-card-sub { font-size: 0.925rem; color: var(--muted, #4a5868); } .ds-card-tags { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.25rem; } .ds-card-tag { padding: 0.2rem 0.65rem; border-radius: var(--radius-pill, 999px); background: var(--surface-sunken, #eff2f5); font-size: 0.76rem; font-weight: 500; color: var(--muted, #4a5868); } .ds-card-hint { margin-top: 0.25rem; font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 0.8125rem; font-weight: 600; color: var(--accent, #0c726c); }"
+    },
+    {
+      "name": "Topbar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-topbar",
+      "description": "Opaque paper topbar with brand, left-origin animated underline links, and hairline scroll divider.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\">Philipp Klein</a><nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Skills</a><a class=\"ds-nav-link\" href=\"#\">Timeline</a><a class=\"ds-nav-link\" href=\"#\">Projects</a></nav></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.6rem 1.75rem; background: var(--paper, #fafaf8); border-bottom: 1px solid var(--line, #e5e9ee); } .ds-brand { font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 0.925rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text, #18222c); text-decoration: none; } .ds-brand:hover { color: var(--accent, #0c726c); } .ds-nav { display: flex; gap: 1.5rem; font-family: var(--font-body, Inter, sans-serif); font-size: 0.85rem; } .ds-nav-link { position: relative; padding-bottom: 2px; color: var(--muted, #4a5868); text-decoration: none; } .ds-nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform 260ms cubic-bezier(0.22, 0.61, 0.24, 1); } .ds-nav-link:hover { color: var(--text, #18222c); } .ds-nav-link:hover::after, .ds-nav-link--active::after { transform: scaleX(1); } .ds-nav-link--active { color: var(--accent, #0c726c); } .ds-nav-link:focus-visible { outline: 2px solid var(--accent, #0c726c); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Section Mark & Hairline List",
+      "kind": "custom",
+      "description": "Signature 18x18 geometric SVG section heading mark paired with hairline-tick list items.",
+      "html": "<div class=\"ds-section-sample\"><h2 class=\"ds-h2\"><svg class=\"ds-mark\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><line x1=\"2\" y1=\"14.5\" x2=\"16\" y2=\"14.5\"/><line x1=\"4.5\" y1=\"14.5\" x2=\"4.5\" y2=\"9.5\"/><line x1=\"7.5\" y1=\"14.5\" x2=\"7.5\" y2=\"5.5\"/><line class=\"ds-mark-accent\" x1=\"10.5\" y1=\"14.5\" x2=\"10.5\" y2=\"3.5\"/><line x1=\"13.5\" y1=\"14.5\" x2=\"13.5\" y2=\"8\"/></svg>Skills</h2><ul class=\"ds-tick-list\"><li>Study design</li><li>Thinking-aloud studies</li><li>Information visualization</li></ul></div>",
+      "css": ".ds-h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif); font-size: 1.65rem; font-weight: 600; letter-spacing: -0.022em; color: var(--text, #18222c); } .ds-mark { width: 0.78em; height: 0.78em; color: var(--faint, #5a6878); overflow: visible; } .ds-mark line { stroke: currentColor; stroke-width: 1.2; } .ds-mark .ds-mark-accent { stroke: var(--accent, #0c726c); } .ds-tick-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.25rem 1.5rem; list-style: none; padding: 0; margin: 0; font-family: var(--font-body, Inter, sans-serif); font-size: 0.95rem; color: var(--muted, #4a5868); } .ds-tick-list li { position: relative; padding-left: 0.85rem; } .ds-tick-list li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.4rem; border-top: 1px solid var(--line-strong, #cfd6df); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Warm Nordic Daylight",
+    "overview": "Warm Nordic Daylight pairs a clean alabaster ground with crisp white surfaces, deep slate ink, and a single oceanic teal accent. The tone is calm, exact, and quietly playful: chart-like hairlines, disciplined spacing, and typographic restraint carry the work, while a single figurative wink — the cyclist riding the scroll-driven hero ridge — gives the page its human pulse. In dark mode, the palette shifts to a calm twilight slate without losing contrast or warmth, and print always resolves back to pure white paper with light-theme ink.\n\nEverything on the surface is refined and restrained. Quiet surfaces, hairline ticks, soft pills, and interaction-driven motion keep the interface out of the way of the evidence. Heavy borders, loud saturated fills, and noisy visual chrome are explicitly rejected; Warm Coral is never allowed to spill out of the hero mark into general UI controls.",
+    "keyCharacteristics": [
+      "Clean warm-alabaster paper (#fafaf8) paired with crisp white cards (#ffffff) and sunken mist tracks (#eff2f5)",
+      "Single functional accent in Oceanic Teal (#0c726c), with Warm Coral (#c95438) strictly reserved for the hero mark disc and cyclist",
+      "Chart-inspired hairline geometry: 1px structural rules, 18×18 section marks, and a pure-function scroll-driven SVG stage profile",
+      "Flat at rest, lifted on state: hairline borders separate surfaces while whisper-soft shadows respond only to hover, activation, or pinning",
+      "Print-first discipline: all ink pairs meet WCAG 2.2 AA (≥5.4:1 light, ≥6.3:1 dark) and print resolves to light ink with every disclosure open"
+    ],
+    "rules": [
+      {
+        "name": "The Coral Quarantine Rule",
+        "body": "Warm Coral (#c95438 / #e8846b) belongs solely to the hero mark's disc and cyclist. Every other accent touch on the page uses Oceanic Teal (#0c726c / #4ec4b8).",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Every ink-on-surface pair must maintain WCAG 2.2 AA contrast (currently ≥5.4:1 in light mode and ≥6.3:1 in dark mode), and print media always forces light ink on #ffffff paper regardless of the active screen theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Calm Sentence-Case Rule",
+        "body": "Card subheadings, tabs, pills, and metadata use sentence case rather than shouting all-caps. Uppercase tracking (0.11em) is reserved for chart-axis labels under the pinned hero ridge and the quiet playground kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Measure Rule",
+        "body": "Prose never spans the full column unchecked: intro paragraphs cap at 64ch, card summaries at 66ch, and expanded project body copy and captions at 70ch.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces rely on 1px hairlines and tonal stepping at rest. Shadows remain near-invisible until interaction, activation, or scroll pinning gives them a job to do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Alabaster Paper (#fafaf8) for the page ground and Crisp Surface (#ffffff) for cards so tonal separation stays airy and calm.",
+      "Do keep all interactive accents in Oceanic Teal (#0c726c light / #4ec4b8 dark) and verify WCAG 2.2 AA contrast on every new text or icon pair.",
+      "Do constrain prose line lengths (64ch–70ch) and use 1px hairline ticks or rules instead of heavy bullets or boxed grids.",
+      "Do drive disclosures via grid-template-rows: 0fr → 1fr (or equivalent DOM-preserving patterns) so Print → Save as PDF always prints expanded content.",
+      "Do use the shared motion tokens (cubic-bezier(0.22, 0.61, 0.24, 1) at 160ms, 260ms, or 520ms) and honor prefers-reduced-motion: reduce."
+    ],
+    "donts": [
+      "Don't use Warm Coral (#c95438 / #e8846b) outside the hero mark's disc and cyclist; it is never a general UI accent.",
+      "Don't add heavy borders, loud saturated fills, or noisy visual chrome to cards, pills, or section dividers.",
+      "Don't lift cards with heavy drop shadows at rest; keep surfaces flat at rest and reserve shadow lift for hover, active, or pinned states.",
+      "Don't introduce dark backgrounds into @media print; print always resolves to light-theme ink on #ffffff paper.",
+      "Don't add decorative or timer-based looping animations; motion must respond to scroll position or user interaction."
+    ]
+  }
+}

@@ -9,7 +9,5 @@ dist-ssr
 CLAUDE.md
 CLAUDE.local.md
 .mcp.json
-.impeccable/
 /PRODUCT.md
-/DESIGN.md
 .env*
