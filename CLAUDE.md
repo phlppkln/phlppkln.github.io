@@ -2,7 +2,7 @@
 
 ## Commands
 
-Standard pnpm scripts (see `package.json`). No test suite or lint script exists. `dist/` is a plain static folder deployable anywhere; this repo specifically deploys to GitHub Pages via `.github/workflows/deploy.yml` (build → `actions/upload-pages-artifact` → `actions/deploy-pages`), as a user site at the root (https://phlppkln.github.io/), so `vite.config.ts` sets `base: "/"`.
+Standard pnpm scripts (see `package.json`). No test suite or lint script exists. `pnpm design:check` (after `pnpm build`) runs the Impeccable anti-pattern detector; `.github/workflows/ci.yml` runs it on every PR into `main`. `dist/` is a plain static folder deployable anywhere; this repo specifically deploys to GitHub Pages via `.github/workflows/deploy.yml` (build → `actions/upload-pages-artifact` → `actions/deploy-pages`), as a user site at the root (https://phlppkln.github.io/), so `vite.config.ts` sets `base: "/"`.
 
 ## Architecture
 

@@ -15,6 +15,9 @@ importers:
       '@vitejs/plugin-vue':
         specifier: ^6.0.10
         version: 6.0.10(vite@8.3.4)(vue@3.5.44(typescript@5.9.3))
+      impeccable:
+        specifier: ^4.13.22
+        version: 4.13.22
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -43,6 +46,36 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
+
+  '@impeccable/cli-darwin-arm64@0.1.57':
+    resolution: {integrity: sha512-eFTZ9zjcP6PhEIflXPh3JD8PQKcoyrgjsG6d2ravHxt7Edo/3rXxnuI1Ng2WJAplNrJWzZ0YoS/0W7p9l7Bwgw==}
+    cpu: [arm64]
+    os: [darwin]
+    hasBin: true
+
+  '@impeccable/cli-darwin-x64@0.1.57':
+    resolution: {integrity: sha512-707QVopkhb4+6EyjRpoYRYmVojaI0PoQGCMxKND3CUcomhU0Ajt2EoNHBZbz3zEITY6Rwm2D0TbLeq0M1RUVyw==}
+    cpu: [x64]
+    os: [darwin]
+    hasBin: true
+
+  '@impeccable/cli-linux-arm64@0.1.57':
+    resolution: {integrity: sha512-8qqjZC0CSJpt5KWOjIk1YVmLW+GIf4XI5+U8SWQFvImAMf2gPSb6S+7uDQEXOcYx1iNkPvu2IUIKiBb7kj631g==}
+    cpu: [arm64]
+    os: [linux]
+    hasBin: true
+
+  '@impeccable/cli-linux-x64@0.1.57':
+    resolution: {integrity: sha512-4/h2PKqdFbVR/617trOTVfnKxrp4lUDfwMkOzAKh3CuTAkU07LnQLlR0JbYBwDBMERKr66M3Io8Ia43Esn1SNQ==}
+    cpu: [x64]
+    os: [linux]
+    hasBin: true
+
+  '@impeccable/cli-windows-x64@0.1.57':
+    resolution: {integrity: sha512-kdheKYI1FHZNvQOamG/Pjb2Bbs5jg1L9Nuyc8dsxIF9ttJpP4EkZg88gtRegUZ6k/giNQzkKGT9IG+0H3VvWFw==}
+    cpu: [x64]
+    os: [win32]
+    hasBin: true
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -225,6 +258,11 @@ packages:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
+
+  impeccable@4.13.22:
+    resolution: {integrity: sha512-9LP2G5G3kbJnDDaDOHMyeN8zcXYvOwrcQkiD2Z4u6C+W5rGFPAuCSdFY3O6QROlSpht+w3Uj45n5ymXDmSFaxA==}
+    engines: {node: '>=18.19.0'}
+    hasBin: true
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -418,6 +456,21 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
+  '@impeccable/cli-darwin-arm64@0.1.57':
+    optional: true
+
+  '@impeccable/cli-darwin-x64@0.1.57':
+    optional: true
+
+  '@impeccable/cli-linux-arm64@0.1.57':
+    optional: true
+
+  '@impeccable/cli-linux-x64@0.1.57':
+    optional: true
+
+  '@impeccable/cli-windows-x64@0.1.57':
+    optional: true
+
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@oxc-project/types@0.154.0': {}
@@ -567,6 +620,14 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
+
+  impeccable@4.13.22:
+    optionalDependencies:
+      '@impeccable/cli-darwin-arm64': 0.1.57
+      '@impeccable/cli-darwin-x64': 0.1.57
+      '@impeccable/cli-linux-arm64': 0.1.57
+      '@impeccable/cli-linux-x64': 0.1.57
+      '@impeccable/cli-windows-x64': 0.1.57
 
   lightningcss-android-arm64@1.33.0:
     optional: true
