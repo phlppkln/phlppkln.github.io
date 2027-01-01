@@ -31,6 +31,10 @@ const expanded = ref(false);
 				</button>
 			</h3>
 			<p class="subtitle">{{ playgroundIntro }}</p>
+			<!-- Names what is inside while closed; once open, the entries do that -->
+			<ul v-show="!expanded" class="peek">
+				<li v-for="item in playground" :key="item.id">{{ item.title }}</li>
+			</ul>
 		</div>
 
 		<div
@@ -169,6 +173,15 @@ const expanded = ref(false);
 	color: var(--muted);
 }
 
+.peek {
+	list-style: none;
+	font-family: var(--font-heading);
+	font-size: 0.925rem;
+	font-weight: 500;
+	line-height: 1.5;
+	color: var(--text);
+}
+
 /* ── Disclosure ────────────────────────────────────────────────── */
 
 .disclosure {
@@ -265,7 +278,8 @@ const expanded = ref(false);
 		overflow: visible !important;
 	}
 
-	.chevron {
+	.chevron,
+	.peek {
 		display: none;
 	}
 

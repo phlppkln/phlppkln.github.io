@@ -1,9 +1,23 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import type { Project, ProjectImage } from "../data/projects";
 import ProjectFigure from "./ProjectFigure.vue";
 
 const props = defineProps<{ project: Project; expanded: boolean }>();
-defineEmits<{ toggle: [] }>();
+const emit = defineEmits<{ toggle: [] }>();
+
+const card = ref<HTMLElement>();
+const title = ref<HTMLButtonElement>();
+
+/**
+ * Closing from the bottom removes the text the reader is looking at and the
+ * button they pressed, so focus and scroll both go back to the card's header.
+ */
+function collapse() {
+	title.value?.focus({ preventScroll: true });
+	emit("toggle");
+	card.value?.scrollIntoView({ block: "start" });
+}
 
 /** Figures that follow the given section's text; no section = top of the body. */
 function imagesAfter(section?: ProjectImage["after"]) {
@@ -14,7 +28,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 </script>
 
 <template>
-	<article :id="project.id" class="card" :class="{ 'card--open': expanded }">
+	<article :id="project.id" ref="card" class="card" :class="{ 'card--open': expanded }">
 		<!-- The article id makes the project linkable, e.g. /#osa (see ProjectsSection) -->
 		<!--
 			The disclosure button lives inside the heading so its accessible name
@@ -32,6 +46,7 @@ function imagesAfter(section?: ProjectImage["after"]) {
 
 			<h3 class="title-wrap">
 				<button
+					ref="title"
 					class="title"
 					type="button"
 					:aria-expanded="expanded"
@@ -148,6 +163,15 @@ function imagesAfter(section?: ProjectImage["after"]) {
 					>
 						{{ project.details.note }}
 					</p>
+
+					<button
+						class="collapse"
+						type="button"
+						:aria-label="`Show less of ${project.title}`"
+						@click="collapse"
+					>
+						Show less
+					</button>
 				</div>
 			</div>
 		</div>
@@ -322,6 +346,25 @@ function imagesAfter(section?: ProjectImage["after"]) {
 	color: var(--accent-hover);
 }
 
+/* Same look as the header's hint, as a real control at the end of the text */
+.collapse {
+	margin-top: 1.25rem;
+	padding: 0.25rem 0;
+	background: none;
+	border: 0;
+	font-family: var(--font-heading);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: -0.005em;
+	color: var(--accent);
+	cursor: pointer;
+	transition: color var(--fast) var(--ease);
+}
+
+.collapse:hover {
+	color: var(--accent-hover);
+}
+
 /* ── Disclosure ────────────────────────────────────────────────── */
 
 .disclosure {
@@ -493,7 +536,8 @@ h4 + ul {
 	}
 
 	.chevron,
-	.hint {
+	.hint,
+	.collapse {
 		display: none;
 	}
 
