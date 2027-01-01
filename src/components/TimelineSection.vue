@@ -172,14 +172,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 	display: grid;
 	grid-template-columns: 9rem 1fr;
 	gap: 1.25rem;
-	padding: 0.7rem 0.5rem 0.7rem 0;
-	border-radius: var(--radius);
-	transition: background-color var(--fast) var(--ease);
-}
-
-/* A barely-there wash on hover — enough to track the row, not to decorate */
-.timeline li:hover {
-	background: var(--surface-sunken);
+	padding: 0.7rem 0;
 }
 
 .date {

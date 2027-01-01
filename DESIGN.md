@@ -162,7 +162,7 @@ One centered reading column. Sections are separated by space and a hairline, not
 - **One live navigation.** When the hero ridge pins, the section links move from the topbar to the ridge. The hidden copy is inert, so keyboard and screen reader users never meet both.
 - **Anchors clear the header.** Anything that changes the height of the topbar or ridge also has to keep linked sections visible below them.
 - **Lists over runs.** Skills are lists in columns, because a line of separated words has to be read instead of scanned.
-- **Print** drops navigation and interaction and shows everything that was collapsed.
+- **Print** drops navigation and interaction and shows everything that was collapsed. Projects move to the end on paper: expanded, they are long enough to bury skills and career in a PDF sent with an application.
 
 ## Elevation & Depth
 
@@ -176,7 +176,7 @@ Rounded rectangles hold content, full pills hold labels and controls, and hairli
 ## Components
 
 - **Project cards** open in place, and their content stays in the DOM so it can be printed. The whole header is clickable, but the button's accessible name is only the project title. An open card is marked by its full border, not a side stripe.
-- **Playground** uses the same mechanism on a quieter surface, because these are unfinished projects and not case studies.
+- **Playground** sits on a quieter surface, because these are unfinished projects and not case studies. It is always open: its entries are short, and a closed state hid what was inside.
 - **Timeline tabs** show one category at a time. On paper all of them print, each with its own heading.
 - **Icon buttons** have an accessible name, since they carry no visible text. The CV link is the one contact link with visible text.
 - **Hero mark** is a scroll indicator, so every frame depends on scroll position. The exception is the rider falling off either end, which plays once it is triggered. The mark is decorative and hidden from assistive technology.

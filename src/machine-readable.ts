@@ -78,26 +78,7 @@ export function llmsTxt(): string {
 			...contact.map((link) => `${link.kind}: ${link.href.replace("mailto:", "")}`),
 			`CV (PDF): ${new URL(cv.href, SITE).href}`,
 		]),
-		"## Skills",
-		bullets(skills.map((group) => `${group.label}: ${group.items.join(", ")}`)),
 	];
-
-	if (timeline.length) {
-		blocks.push("## Timeline");
-		for (const { id, label } of timelineCategories) {
-			const entries = timeline.filter((entry) => entry.category === id);
-			if (!entries.length) continue;
-			blocks.push(
-				`### ${label}`,
-				bullets(
-					entries.map(({ date, text, kind, subtitle, category: _tab, ...entryRest }) => {
-						allHandled(entryRest);
-						return [`${date}: ${text}`, kind, subtitle].filter(Boolean).join(" | ");
-					}),
-				),
-			);
-		}
-	}
 
 	blocks.push("## Projects");
 	for (const { id, title, subtitle, org, period, summary, tags, details, ...projectRest } of projects) {
@@ -160,13 +141,35 @@ export function llmsTxt(): string {
 	}
 
 	blocks.push("## Playground", playgroundIntro);
-	for (const { id: _id, title, description, tags, href, ...itemRest } of playground) {
+	for (const { id: _id, title, period, description, tags, href, ...itemRest } of playground) {
 		allHandled(itemRest);
 		blocks.push(
 			`### ${title}`,
 			description,
-			bullets([`Topics: ${tags.join(", ")}`, `Link: ${href}`]),
+			bullets([`When: ${period}`, `Topics: ${tags.join(", ")}`, `Link: ${href}`]),
 		);
+	}
+
+	blocks.push(
+		"## Skills",
+		bullets(skills.map((group) => `${group.label}: ${group.items.join(", ")}`)),
+	);
+
+	if (timeline.length) {
+		blocks.push("## Timeline");
+		for (const { id, label } of timelineCategories) {
+			const entries = timeline.filter((entry) => entry.category === id);
+			if (!entries.length) continue;
+			blocks.push(
+				`### ${label}`,
+				bullets(
+					entries.map(({ date, text, kind, subtitle, category: _tab, ...entryRest }) => {
+						allHandled(entryRest);
+						return [`${date}: ${text}`, kind, subtitle].filter(Boolean).join(" | ");
+					}),
+				),
+			);
+		}
 	}
 
 	return `${blocks.join("\n\n")}\n`;

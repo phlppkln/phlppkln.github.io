@@ -150,6 +150,8 @@ export const projects: Project[] = [
 				{
 					src: "img/projects/osa/sortieren_mit_system.png",
 					alt: "Screenshot of the Sortieren mit System module: five face-down cards in a row, each with a reveal and a pin button; two cards are turned over showing 5 and 1, arrows point at the pin on the first card and at both buttons on the fourth, and a feedback box below reads: consider again whether it makes sense to place the marker on the card you chose.",
+					caption:
+						"Sortieren mit System, the learning-by-doing module: participants reveal and pin cards, and the feedback box (in German) asks them to reconsider where they placed the pin.",
 					width: 1927,
 					height: 1032,
 					after: "contribution",

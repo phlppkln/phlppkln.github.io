@@ -11,7 +11,7 @@ import TimelineSection from "./components/TimelineSection.vue";
 import ProjectsSection from "./components/ProjectsSection.vue";
 import ContactLinks from "./components/ContactLinks.vue";
 
-const { active } = useActiveSection(["about", "skills", "timeline", "projects"]);
+const { active } = useActiveSection(["about", "projects", "skills", "timeline"]);
 const { theme, toggle: toggleTheme } = useTheme();
 
 /**
@@ -22,9 +22,9 @@ const { theme, toggle: toggleTheme } = useTheme();
  */
 const sections = [
 	{ id: "about", label: "About" },
+	{ id: "projects", label: "Projects" },
 	{ id: "skills", label: "Skills" },
 	...(timeline.length ? [{ id: "timeline", label: "Timeline" }] : []),
-	{ id: "projects", label: "Projects" },
 ];
 
 /**
@@ -145,9 +145,9 @@ const year = new Date().getFullYear();
 			@pinned="pinned = $event"
 		/>
 		<IntroSection />
+		<ProjectsSection />
 		<SkillsSection />
 		<TimelineSection />
-		<ProjectsSection />
 	</main>
 
 	<!-- The rider rides off the ridge as this scrolls into view (see HeroMark) -->

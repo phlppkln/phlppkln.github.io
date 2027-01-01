@@ -32,8 +32,8 @@ const base = import.meta.env.BASE_URL;
 
 <style scoped>
 /*
- * A figure sits on the sunken surface with a hairline, like a tag or a
- * hovered row — part of the same vocabulary, not a dropped-in photo.
+ * A figure sits on the sunken surface with a hairline, like a tag: part of
+ * the same vocabulary, not a dropped-in photo.
  */
 .figure {
 	margin-bottom: 1.5rem;
