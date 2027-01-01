@@ -33,7 +33,10 @@ const expanded = ref(false);
 			<p class="subtitle">{{ playgroundIntro }}</p>
 			<!-- Names what is inside while closed; once open, the entries do that -->
 			<ul v-show="!expanded" class="peek">
-				<li v-for="item in playground" :key="item.id">{{ item.title }}</li>
+				<li v-for="item in playground" :key="item.id">
+					<div>{{ item.title }}</div>
+					<div class="period">{{ item.period }}</div>
+				</li>
 			</ul>
 		</div>
 
@@ -50,6 +53,7 @@ const expanded = ref(false);
 						<a :href="item.href" target="_blank" rel="noopener" class="item-title">
 							{{ item.title }}
 						</a>
+						<div class="period">{{ item.period }}</div>
 						<p>{{ item.description }}</p>
 						<ul class="tags" aria-label="Topics">
 							<li v-for="tag in item.tags" :key="tag" class="tag">{{ tag }}</li>
@@ -180,6 +184,13 @@ const expanded = ref(false);
 	font-weight: 500;
 	line-height: 1.5;
 	color: var(--text);
+}
+
+.period {
+	font-family: var(--font-heading);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--faint);
 }
 
 /* ── Disclosure ────────────────────────────────────────────────── */

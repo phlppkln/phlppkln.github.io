@@ -162,7 +162,7 @@ One centered reading column. Sections are separated by space and a hairline, not
 - **One live navigation.** When the hero ridge pins, the section links move from the topbar to the ridge. The hidden copy is inert, so keyboard and screen reader users never meet both.
 - **Anchors clear the header.** Anything that changes the height of the topbar or ridge also has to keep linked sections visible below them.
 - **Lists over runs.** Skills are lists in columns, because a line of separated words has to be read instead of scanned.
-- **Print** drops navigation and interaction and shows everything that was collapsed.
+- **Print** drops navigation and interaction and shows everything that was collapsed. Projects move to the end on paper: expanded, they are long enough to bury skills and career in a PDF sent with an application.
 
 ## Elevation & Depth
 
