@@ -51,7 +51,10 @@ const expanded = ref(false);
 				<ul class="items">
 					<li v-for="item in playground" :key="item.id" class="item">
 						<a :href="item.href" target="_blank" rel="noopener" class="item-title">
-							{{ item.title }}
+							{{ item.title }}<svg class="external" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+								<path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" />
+							</svg>
+							<span class="visually-hidden">(opens in a new tab)</span>
 						</a>
 						<div class="period">{{ item.period }}</div>
 						<p>{{ item.description }}</p>
@@ -186,6 +189,17 @@ const expanded = ref(false);
 	color: var(--text);
 }
 
+.external {
+	width: 0.8em;
+	height: 0.8em;
+	margin-left: 0.35em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
 .period {
 	font-family: var(--font-heading);
 	font-size: 0.8125rem;
@@ -290,7 +304,9 @@ const expanded = ref(false);
 	}
 
 	.chevron,
-	.peek {
+	.peek,
+	.external,
+	.item-title .visually-hidden {
 		display: none;
 	}
 

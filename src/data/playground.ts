@@ -11,15 +11,15 @@ export interface PlaygroundItem {
 
 /** Subtitle under the collapsed "Playground" heading. */
 export const playgroundIntro =
-	"Unfinished pet projects I built and am still working on.";
+	"Exploring is fun, and it often opens up new ways to tackle a problem. Here I share the unfinished pet projects I am still working on.";
 
 export const playground: PlaygroundItem[] = [
 	{
 		id: "monicet",
-		title: "MONICET: Filling the gaps",
+		title: "MONICET",
 		period: "2026 – present",
 		description:
-			"Interactive D3 maps of the MONICET whale-watching archive: 8,455 trips and 29,400 sightings of whales, dolphins, turtles and other animals around the Azores, 2009–2020. The same data is shown differently to explore how the goal behind a visualization decides how to use a map for information visualization. Another goal is to explore data reliability and how to handle patchy data.",
+			"Interactive D3 maps of the MONICET whale-watching archive: 8,455 trips and 29,400 sightings of whales, dolphins, turtles and other animals around the Azores, 2009–2020. My goal is one coherent interactive article, as the project\'s landing page, that tells the truth about this data, including where it is patchy.",
 		tags: ["D3.js", "Vue.js", "information visualization", "missing data"],
 		href: "https://phlppkln.github.io/monicet/",
 	},
