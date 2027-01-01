@@ -19,7 +19,7 @@ export const playground: PlaygroundItem[] = [
 		title: "MONICET",
 		period: "2026 – present",
 		description:
-			"Interactive D3 maps of the MONICET whale-watching archive: 8,455 trips and 29,400 sightings of whales, dolphins, turtles and other animals around the Azores, 2009–2020. My goal is one coherent interactive article, as the project\'s landing page, that tells the truth about this data, including where it is patchy.",
+			"29,400 sightings of whales, dolphins and other animals from 8,455 boat trips around the Azores, 2009–2020. What can data this patchy really tell us? I am working towards an interactive article that answers honestly.",
 		tags: ["D3.js", "Vue.js", "information visualization", "missing data"],
 		href: "https://phlppkln.github.io/monicet/",
 	},
